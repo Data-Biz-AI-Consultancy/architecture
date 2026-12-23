@@ -1,0 +1,41 @@
+flowchart TB
+  org["Data Biz repos"]
+
+  subgraph nodes ["Private nodes"]
+    laPassione["la-passione"]
+    nexus["nexus"]
+    den["Den: planned"]
+  end
+
+  subgraph utils ["Utils"]
+    codice["codice"]
+    skills["skills: planned"]
+  end
+
+  subgraph products ["Products"]
+    dapp["DAPP"]
+    cdb["cdb"]
+    cdbHub["cdb-hub"]
+    inshort["InShort"]
+    lmArtifacts["LM-Artifacts"]
+    ravioli["ravioli"]
+    meetingMinds["MeetingMinds"]
+    famigliaCore["famiglia-core"]
+    leadEnricher["lead-enricher: archived"]
+    cdbLineage["cdb-lineage-sync: archived"]
+  end
+
+  subgraph other ["Other"]
+    databiz["databiz"]
+    cdbHubDocs["cdb-hub-docs"]
+    famigliaDemo["famiglia-demo"]
+    mandamento["mandamento"]
+    famigliaNobile["famiglia-nobile"]
+    jagerDeployment["Jager-Deployment: archived"]
+    cognee["cognee_customized"]
+  end
+
+  org --> nodes
+  org --> utils
+  org --> products
+  org --> other

@@ -23,6 +23,56 @@ An RFC is a proposal. An ADR is a ruling. If a later change contradicts a locked
 
 Three **private nodes** decide where things run, each on its **host** class: **La Passione** on the private Hermes host, **Nexus** on Hetzner machine(s) (target: a bigger Hetzner machine), and **Den** on the owner's private machine(s). **Product** repos build headless-first services and publish versioned images to GHCR. **Utils** repos hold shared knowledge and, later, shared agent skills. Product repos do not deploy themselves. Nodes deploy products onto those hosts; Nexus and Den pull pinned production images. DAPP host placement stays controller-chosen until OD-4 is decided.
 
+## Repo alignment
+
+Every current Data Biz repository, plus planned `Den` and `skills`, grouped by class.
+
+```mermaid
+flowchart TB
+  org["Data Biz repos"]
+
+  subgraph nodes ["Private nodes"]
+    laPassione["la-passione"]
+    nexus["nexus"]
+    den["Den: planned"]
+  end
+
+  subgraph utils ["Utils"]
+    codice["codice"]
+    skills["skills: planned"]
+  end
+
+  subgraph products ["Products"]
+    dapp["DAPP"]
+    cdb["cdb"]
+    cdbHub["cdb-hub"]
+    inshort["InShort"]
+    lmArtifacts["LM-Artifacts"]
+    ravioli["ravioli"]
+    meetingMinds["MeetingMinds"]
+    famigliaCore["famiglia-core"]
+    leadEnricher["lead-enricher: archived"]
+    cdbLineage["cdb-lineage-sync: archived"]
+  end
+
+  subgraph other ["Other"]
+    databiz["databiz"]
+    cdbHubDocs["cdb-hub-docs"]
+    famigliaDemo["famiglia-demo"]
+    mandamento["mandamento"]
+    famigliaNobile["famiglia-nobile"]
+    jagerDeployment["Jager-Deployment: archived"]
+    cognee["cognee_customized"]
+  end
+
+  org --> nodes
+  org --> utils
+  org --> products
+  org --> other
+```
+
+Full inventory: [`docs/repo-classification.md`](docs/repo-classification.md). The same diagram is in [`docs/target-architecture.md`](docs/target-architecture.md).
+
 ![Target architecture](diagrams/target-architecture.png)
 
 The editable source is [`diagrams/target-architecture.mmd`](diagrams/target-architecture.mmd). Vector and raster exports live in [`diagrams/`](diagrams/). GitHub also renders the Mermaid version in [`docs/target-architecture.md`](docs/target-architecture.md).
