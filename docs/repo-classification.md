@@ -14,7 +14,7 @@ Review date: **2026-12-23**. Visibility is the current GitHub visibility, not th
 
 | Repo | Visibility | Role |
 |---|---|---|
-| [architecture](https://github.com/Data-Biz-AI-Consultancy/architecture) | public | Org architecture, ADRs, contracts |
+| [codice](https://github.com/Data-Biz-AI-Consultancy/codice) | public | Org architecture, ADRs, RFCs, contracts |
 | skills | not created | Org-wide agent skills, after the CI contract is stable |
 
 ## Products

@@ -9,12 +9,13 @@ Org-wide decisions were previously scattered across chat, node READMEs, and stal
 
 ## Decision
 
-- Create Utils repo `architecture`. It was created private; the accepted decision going forward is that it is public.
-- Store target architecture, current-state review, contracts, rollout, and ADRs here.
-- Keep architecture public. It documents hosts, runners, and deploy ownership by design.
+- Create Utils repo `codice`. It was created as `architecture`, kept public, then renamed.
+- Store target architecture, current-state review, contracts, rollout, RFCs, and ADRs here.
+- Keep `codice` public. It documents hosts, runners, and deploy ownership by design.
 - Create `skills` later, after the CI contract is stable.
 
 ## Consequences
 
 - Future architecture changes update this repo first.
 - Product and node READMEs should link here for org-wide contracts.
+- RFCs propose changes. ADRs record accepted decisions.
