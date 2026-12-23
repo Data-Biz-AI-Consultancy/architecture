@@ -16,4 +16,8 @@ RFCs are proposed changes to the Data Biz code: architecture, contracts, repo cl
 
 Accepted decisions move to [`adr/`](../adr/). [ADR 0006](../adr/0006-nexus-operator-monolith.md) records that Nexus is the private operator monolith and that CGE stays inside it.
 
-No RFC is open yet.
+## Open RFCs
+
+| RFC | Title | Status |
+|---|---|---|
+| [0001](0001-nexus-rename-regia.md) | Name the operator monolith Regia | Proposed |
