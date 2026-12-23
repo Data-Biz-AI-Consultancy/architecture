@@ -19,6 +19,7 @@ flowchart TB
 
   subgraph products ["Product repos"]
     dapp["DAPP"]
+    aiBiz["AI Biz: planned"]
     cdb["cdb"]
     inshort["InShort"]
     otherProducts["Other products"]
@@ -35,11 +36,13 @@ flowchart TB
   skills -.->|shared agent skills| products
 
   dapp -->|PR merge| staging
+  aiBiz -->|PR merge| staging
   cdb -->|PR merge| staging
   inshort -->|PR merge| staging
   otherProducts -->|PR merge| staging
 
   dapp -->|manual semantic release| production
+  aiBiz -->|manual semantic release| production
   cdb -->|manual semantic release| production
   inshort -->|manual semantic release| production
   otherProducts -->|manual semantic release| production
