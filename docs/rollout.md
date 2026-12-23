@@ -34,7 +34,7 @@ Success criterion: Den can redeploy current DAPP without the DAPP repo owning de
 - Stop absorbing satellite products into Regia
 - Update n8n callers to current DAPP routes (`POST /run/ingest`, `POST /run/transform`, lake memory APIs)
 - Point hosted n8n at the DAPP URL that actually exists after the host split
-- Rename the GitHub repository from `nexus` to `regia`. Leave `jager_*` runtime names and hostname `nexus.databizaitech.com` until the production cutover
+- GitHub repository rename from `nexus` to `regia` is done. Leave `jager_*` runtime names and hostname `nexus.databizaitech.com` until the production cutover
 - Remove stale DAPP/CDB deploy docs and the CDB dispatch to `Jager-Deployment`
 
 Success criterion: Regia owns the operator stack, CGE is an internal extension, satellite products stay separate, and n8n talks to the current DAPP API.

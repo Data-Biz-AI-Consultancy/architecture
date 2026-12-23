@@ -14,7 +14,7 @@
 - The GitHub slug is `regia`.
 - Spoken set: **La Passione / La Regia / Den**.
 - `Command Center` is unused.
-- Rename the GitHub repository from `nexus` to `regia` after this decision lands. GitHub keeps the old URL as a redirect.
+- The GitHub repository is `regia`, formerly `nexus`. GitHub keeps the old URL as a redirect.
 - Runtime hostname `nexus.databizaitech.com`, GHCR `jager`, compose `jager-main`, and Docker network `jager_network` stay until a later production cutover.
 
 ## Consequences

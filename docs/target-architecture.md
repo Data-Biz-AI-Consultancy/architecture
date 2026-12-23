@@ -138,9 +138,9 @@ Today it is a thin wrapper around `nousresearch/hermes-agent`. Merges to `main` 
 
 ### Regia
 
-Repo: [nexus](https://github.com/Data-Biz-AI-Consultancy/nexus)
+Repo: [regia](https://github.com/Data-Biz-AI-Consultancy/regia)
 
-Node name: **Regia**. GitHub rename to `regia` follows this decision.
+Formerly `nexus`. GitHub keeps the old URL as a redirect.
 
 - Always private
 - Private operator monolith, not only a GitOps controller
