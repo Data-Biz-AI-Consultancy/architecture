@@ -1,6 +1,6 @@
 # Target architecture
 
-Three private nodes own **where things run**. Product repos own **what gets built**. Utils repos own **shared knowledge and agent assets**.
+Three private nodes own **where things run**. Those nodes run on **hosts** (machines). Product repos own **what gets built**. Utils repos own **shared knowledge and agent assets**.
 
 ```mermaid
 flowchart TB
@@ -13,6 +13,13 @@ flowchart TB
     laPassione["La Passione"]
     nexus["Nexus"]
     den["Den"]
+  end
+
+  subgraph hosts ["Hosts / machines"]
+    hermesHost["private Hermes host"]
+    hetznerMachines["Hetzner machine(s)"]
+    privateMachines["private machine(s)"]
+    dappPlace["DAPP placement: controller-chosen / TBD"]
   end
 
   subgraph products ["Product repos"]
@@ -46,12 +53,25 @@ flowchart TB
   den -->|pull pinned prod images| production
   laPassione -->|Hermes runtime| production
 
+  hermesHost -->|hosts| laPassione
+  hetznerMachines -->|hosts| nexus
+  privateMachines -->|hosts| den
+
+  laPassione -->|deploys Hermes| hermesHost
+  nexus -->|deploys products| hetznerMachines
+  den -->|deploys products| privateMachines
+
+  den -.->|OD-4| dappPlace
+  nexus -.->|OD-4| dappPlace
+
   laPassione -->|HTTP API| dapp
   nexus -->|HTTP API| dapp
   den -->|HTTP API| dapp
 ```
 
 ## Private nodes
+
+Nodes run on hosts. Controllers deploy products onto those hosts by pulling pinned GHCR images.
 
 ### La Passione
 
@@ -61,31 +81,51 @@ Repo: [la-passione](https://github.com/Data-Biz-AI-Consultancy/la-passione)
 - Owns Hermes agents and their CI/CD
 - Deploys the Hermes runtime, not product images
 - Consumes products over HTTP, starting with DAPP
+- Runs on the private Hermes host
 
-Today it is a thin wrapper around `nousresearch/hermes-agent`. Merges to `main` semantic-release and SSH-deploy. Live agent profiles sit on the host volume, not in git.
+Today it is a thin wrapper around `nousresearch/hermes-agent`. Merges to `main` semantic-release and SSH-deploy onto that private Linux host. The exact machine name is not documented. Live agent profiles sit on the host volume, not in git.
 
 ### Nexus
 
 Repo: [nexus](https://github.com/Data-Biz-AI-Consultancy/nexus)
 
 - Always private
-- Owns CI/CD onto the bigger Hetzner machine
+- Owns CI/CD onto Hetzner machine(s)
 - Pulls pinned production images from product repos
 - Keeps n8n as a Nexus-owned runtime until a later product split
 - Rename to Core is deferred
 
-Today it still mixes n8n product code, leftover `jager_*` names, a stale DAPP deploy path, and CDB leftovers.
+Target placement is a bigger Hetzner machine. That machine is not standing yet. Today Nexus still runs on the current Hetzner 4GB Fedora box (runner `hetzner-fsn1`), and it still mixes n8n product code, leftover `jager_*` names, a stale DAPP deploy path, and CDB leftovers.
 
 ### Den
 
 Repo: to be created (`Den` or `The-Den`)
 
 - Always private
-- Same job as Nexus, scoped to private machine(s)
+- Same job as Nexus, scoped to the owner's private machine(s)
 - Takes the CI/CD and secrets currently in the DAPP release workflow
-- First deployed product: DAPP, pulled from GHCR
+- First deployed product: DAPP, pulled from GHCR, unless [OD-4](open-decisions.md) places a hosted DAPP instance on Hetzner as well
 
-DAPP remains the headless data-plane product. Den is the private deploy controller.
+DAPP remains the headless data-plane product. Den is the private deploy controller. Den is not created yet. The current closest private-machine deploy target is the DAPP self-hosted runner `fedora`.
+
+## Hosts
+
+Hosts are the machines that receive deploys. Ontology: **Host hosts Node**. The owning node deploys products onto its host.
+
+| Node | Target host | Current note |
+|---|---|---|
+| La Passione | private Hermes host | SSH deploy to a private Linux host. Hostname is not documented. |
+| Nexus | Hetzner machine(s) | Target is a bigger Hetzner machine. Current runner `hetzner-fsn1` is on the 4GB Fedora box. |
+| Den | private machine(s) | Not created yet. Current closest target is DAPP runner `fedora`. |
+
+DAPP placement is controller-chosen / TBD. Open decision [OD-4](open-decisions.md) still asks whether Hetzner also runs a hosted DAPP instance, or DAPP lives only on Den. Until that is decided, product images stay environment-agnostic and the controller chooses the host.
+
+Other current deploys sit outside the three-node target. They are hosts or workloads, not nodes:
+
+- `databiz` consultancy site
+- InShort, still building on the Hetzner box
+- `cdb-hub` staging and production
+- stale `famiglia-demo`
 
 ## Product repos
 
@@ -131,9 +171,9 @@ These are not Utils: `databiz`, `cdb-hub-docs`, `famiglia-demo`, Nexus n8n workf
 
 ```mermaid
 flowchart LR
-  hermes["La Passione / Hermes"]
-  hetzner["Nexus on Hetzner"]
-  privateDen["Den on private machines"]
+  hermes["La Passione on private Hermes host"]
+  hetzner["Nexus on Hetzner machine(s)"]
+  privateDen["Den on private machine(s)"]
   dappApi["DAPP HTTP API"]
 
   hermes --> dappApi
@@ -150,4 +190,4 @@ The diagram above is the runtime overview. Two companion diagrams keep grouping 
 - [Taxonomy](taxonomy-and-ontology.md#taxonomy) shows the classification hierarchy: Organization → Nodes / Products / Utils / Other, with members under each class. Source: [`diagrams/taxonomy.mmd`](../diagrams/taxonomy.mmd).
 - [Ontology](taxonomy-and-ontology.md#ontology) shows concepts and relationships: Node, Product, Utils, Image, Release, Controller, Agent, API, GHCR, and Host. Source: [`diagrams/ontology.mmd`](../diagrams/ontology.mmd).
 
-Taxonomy answers what kinds of assets exist. Ontology answers what those things are and how they relate. Neither diagram changes the locked model on this page.
+Taxonomy answers what kinds of assets exist. Ontology answers what those things are and how they relate. Neither diagram changes the locked model on this page. The runtime overview now names the host instances that ontology already types as **Host hosts Node**.

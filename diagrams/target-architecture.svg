@@ -1,9 +1,17 @@
-<svg xmlns="http://www.w3.org/2000/svg" width="1280" height="860" viewBox="0 0 1280 860" role="img" aria-labelledby="title desc">
+<svg xmlns="http://www.w3.org/2000/svg" width="1280" height="1120" viewBox="0 0 1280 1120" role="img" aria-labelledby="title desc">
   <title id="title">Data Biz target architecture</title>
-  <desc id="desc">Utils repos guide private nodes and product repos. Product repos publish staging and production images to GHCR. Nexus and Den pull pinned production images. La Passione, Nexus, and Den consume DAPP over HTTP.</desc>
-  <rect width="1280" height="860" fill="#0f1419"/>
+  <desc id="desc">Utils repos guide private nodes and product repos. Nodes run on hosts. Product repos publish staging and production images to GHCR. Nexus and Den pull pinned production images and deploy products onto their hosts. La Passione deploys Hermes onto the private Hermes host. DAPP placement is controller-chosen until OD-4 is decided.</desc>
+  <defs>
+    <marker id="arrowGold" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+      <path d="M 0 0 L 10 5 L 0 10 z" fill="#f0c36a"/>
+    </marker>
+    <marker id="arrowHost" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+      <path d="M 0 0 L 10 5 L 0 10 z" fill="#d4a574"/>
+    </marker>
+  </defs>
+  <rect width="1280" height="1120" fill="#0f1419"/>
   <text x="40" y="48" fill="#f4f1ea" font-family="ui-sans-serif, system-ui, sans-serif" font-size="28" font-weight="600">Data Biz target architecture</text>
-  <text x="40" y="76" fill="#b7c0c8" font-family="ui-sans-serif, system-ui, sans-serif" font-size="14">Nodes decide where things run. Products publish images. Utils hold shared decisions and skills.</text>
+  <text x="40" y="76" fill="#b7c0c8" font-family="ui-sans-serif, system-ui, sans-serif" font-size="14">Nodes run on hosts. Products publish images. Controllers deploy products onto those hosts.</text>
 
   <!-- Utils -->
   <rect x="40" y="110" width="1200" height="120" rx="12" fill="#1b242c" stroke="#3d4d5c"/>
@@ -22,37 +30,55 @@
   <text x="240" y="356" fill="#b7c0c8" font-family="ui-sans-serif, system-ui, sans-serif" font-size="13" text-anchor="middle">Hermes agents + agent CI/CD</text>
   <rect x="460" y="300" width="360" height="76" rx="8" fill="#24323c" stroke="#f0c36a"/>
   <text x="640" y="332" fill="#f4f1ea" font-family="ui-sans-serif, system-ui, sans-serif" font-size="18" text-anchor="middle">Nexus</text>
-  <text x="640" y="356" fill="#b7c0c8" font-family="ui-sans-serif, system-ui, sans-serif" font-size="13" text-anchor="middle">GitOps for the bigger Hetzner machine</text>
+  <text x="640" y="356" fill="#b7c0c8" font-family="ui-sans-serif, system-ui, sans-serif" font-size="13" text-anchor="middle">GitOps for Hetzner machine(s)</text>
   <rect x="860" y="300" width="360" height="76" rx="8" fill="#24323c" stroke="#f0c36a"/>
   <text x="1040" y="332" fill="#f4f1ea" font-family="ui-sans-serif, system-ui, sans-serif" font-size="18" text-anchor="middle">Den</text>
   <text x="1040" y="356" fill="#b7c0c8" font-family="ui-sans-serif, system-ui, sans-serif" font-size="13" text-anchor="middle">GitOps for private machine(s)</text>
 
+  <!-- Hosts -->
+  <rect x="40" y="428" width="1200" height="196" rx="12" fill="#1b242c" stroke="#3d4d5c"/>
+  <text x="60" y="456" fill="#d4a574" font-family="ui-sans-serif, system-ui, sans-serif" font-size="13" font-weight="600">HOSTS / MACHINES — DEPLOY INSTANCES</text>
+  <path d="M240 376 V498" fill="none" stroke="#d4a574" stroke-width="1.8" marker-end="url(#arrowHost)"/>
+  <path d="M640 376 V498" fill="none" stroke="#d4a574" stroke-width="1.8" marker-end="url(#arrowHost)"/>
+  <path d="M1040 376 V498" fill="none" stroke="#d4a574" stroke-width="1.8" marker-end="url(#arrowHost)"/>
+  <rect x="60" y="498" width="360" height="76" rx="8" fill="#24323c" stroke="#d4a574"/>
+  <text x="240" y="530" fill="#f4f1ea" font-family="ui-sans-serif, system-ui, sans-serif" font-size="18" text-anchor="middle">private Hermes host</text>
+  <text x="240" y="554" fill="#b7c0c8" font-family="ui-sans-serif, system-ui, sans-serif" font-size="13" text-anchor="middle">hosts La Passione; Hermes deploy</text>
+  <rect x="460" y="498" width="360" height="76" rx="8" fill="#24323c" stroke="#d4a574"/>
+  <text x="640" y="530" fill="#f4f1ea" font-family="ui-sans-serif, system-ui, sans-serif" font-size="18" text-anchor="middle">Hetzner machine(s)</text>
+  <text x="640" y="554" fill="#b7c0c8" font-family="ui-sans-serif, system-ui, sans-serif" font-size="13" text-anchor="middle">hosts Nexus; target bigger machine</text>
+  <rect x="860" y="498" width="360" height="76" rx="8" fill="#24323c" stroke="#d4a574"/>
+  <text x="1040" y="530" fill="#f4f1ea" font-family="ui-sans-serif, system-ui, sans-serif" font-size="18" text-anchor="middle">private machine(s)</text>
+  <text x="1040" y="554" fill="#b7c0c8" font-family="ui-sans-serif, system-ui, sans-serif" font-size="13" text-anchor="middle">hosts Den; owner private machines</text>
+  <text x="60" y="602" fill="#b7c0c8" font-family="ui-sans-serif, system-ui, sans-serif" font-size="13">Host hosts Node. The owning node deploys products onto its host. DAPP placement is controller-chosen / TBD (OD-4).</text>
+
   <!-- Products -->
-  <rect x="40" y="428" width="1200" height="150" rx="12" fill="#1b242c" stroke="#3d4d5c"/>
-  <text x="60" y="456" fill="#8eb6ff" font-family="ui-sans-serif, system-ui, sans-serif" font-size="13" font-weight="600">PRODUCT REPOS</text>
-  <rect x="60" y="474" width="260" height="76" rx="8" fill="#24323c" stroke="#8eb6ff"/>
-  <text x="190" y="506" fill="#f4f1ea" font-family="ui-sans-serif, system-ui, sans-serif" font-size="18" text-anchor="middle">DAPP</text>
-  <text x="190" y="530" fill="#b7c0c8" font-family="ui-sans-serif, system-ui, sans-serif" font-size="13" text-anchor="middle">headless data plane</text>
-  <rect x="340" y="474" width="260" height="76" rx="8" fill="#24323c" stroke="#8eb6ff"/>
-  <text x="470" y="506" fill="#f4f1ea" font-family="ui-sans-serif, system-ui, sans-serif" font-size="18" text-anchor="middle">cdb</text>
-  <text x="470" y="530" fill="#b7c0c8" font-family="ui-sans-serif, system-ui, sans-serif" font-size="13" text-anchor="middle">CRM / CDP</text>
-  <rect x="620" y="474" width="260" height="76" rx="8" fill="#24323c" stroke="#8eb6ff"/>
-  <text x="750" y="506" fill="#f4f1ea" font-family="ui-sans-serif, system-ui, sans-serif" font-size="18" text-anchor="middle">InShort</text>
-  <text x="750" y="530" fill="#b7c0c8" font-family="ui-sans-serif, system-ui, sans-serif" font-size="13" text-anchor="middle">newsletter ingest API</text>
-  <rect x="900" y="474" width="320" height="76" rx="8" fill="#24323c" stroke="#8eb6ff"/>
-  <text x="1060" y="506" fill="#f4f1ea" font-family="ui-sans-serif, system-ui, sans-serif" font-size="18" text-anchor="middle">Other products</text>
-  <text x="1060" y="530" fill="#b7c0c8" font-family="ui-sans-serif, system-ui, sans-serif" font-size="13" text-anchor="middle">LM-Artifacts, ravioli, MeetingMinds, ...</text>
+  <rect x="40" y="648" width="1200" height="150" rx="12" fill="#1b242c" stroke="#3d4d5c"/>
+  <text x="60" y="676" fill="#8eb6ff" font-family="ui-sans-serif, system-ui, sans-serif" font-size="13" font-weight="600">PRODUCT REPOS</text>
+  <rect x="60" y="694" width="260" height="76" rx="8" fill="#24323c" stroke="#8eb6ff"/>
+  <text x="190" y="726" fill="#f4f1ea" font-family="ui-sans-serif, system-ui, sans-serif" font-size="18" text-anchor="middle">DAPP</text>
+  <text x="190" y="750" fill="#b7c0c8" font-family="ui-sans-serif, system-ui, sans-serif" font-size="13" text-anchor="middle">headless data plane</text>
+  <rect x="340" y="694" width="260" height="76" rx="8" fill="#24323c" stroke="#8eb6ff"/>
+  <text x="470" y="726" fill="#f4f1ea" font-family="ui-sans-serif, system-ui, sans-serif" font-size="18" text-anchor="middle">cdb</text>
+  <text x="470" y="750" fill="#b7c0c8" font-family="ui-sans-serif, system-ui, sans-serif" font-size="13" text-anchor="middle">CRM / CDP</text>
+  <rect x="620" y="694" width="260" height="76" rx="8" fill="#24323c" stroke="#8eb6ff"/>
+  <text x="750" y="726" fill="#f4f1ea" font-family="ui-sans-serif, system-ui, sans-serif" font-size="18" text-anchor="middle">InShort</text>
+  <text x="750" y="750" fill="#b7c0c8" font-family="ui-sans-serif, system-ui, sans-serif" font-size="13" text-anchor="middle">newsletter ingest API</text>
+  <rect x="900" y="694" width="320" height="76" rx="8" fill="#24323c" stroke="#8eb6ff"/>
+  <text x="1060" y="726" fill="#f4f1ea" font-family="ui-sans-serif, system-ui, sans-serif" font-size="18" text-anchor="middle">Other products</text>
+  <text x="1060" y="750" fill="#b7c0c8" font-family="ui-sans-serif, system-ui, sans-serif" font-size="13" text-anchor="middle">LM-Artifacts, ravioli, MeetingMinds, ...</text>
 
   <!-- GHCR -->
-  <rect x="40" y="602" width="1200" height="150" rx="12" fill="#1b242c" stroke="#3d4d5c"/>
-  <text x="60" y="630" fill="#d7a6ff" font-family="ui-sans-serif, system-ui, sans-serif" font-size="13" font-weight="600">GHCR</text>
-  <rect x="60" y="648" width="540" height="76" rx="8" fill="#24323c" stroke="#d7a6ff"/>
-  <text x="330" y="680" fill="#f4f1ea" font-family="ui-sans-serif, system-ui, sans-serif" font-size="18" text-anchor="middle">staging / sha</text>
-  <text x="330" y="704" fill="#b7c0c8" font-family="ui-sans-serif, system-ui, sans-serif" font-size="13" text-anchor="middle">published on PR merge to main</text>
-  <rect x="680" y="648" width="540" height="76" rx="8" fill="#24323c" stroke="#d7a6ff"/>
-  <text x="950" y="680" fill="#f4f1ea" font-family="ui-sans-serif, system-ui, sans-serif" font-size="18" text-anchor="middle">vX.Y.Z / production</text>
-  <text x="950" y="704" fill="#b7c0c8" font-family="ui-sans-serif, system-ui, sans-serif" font-size="13" text-anchor="middle">manual semantic release; controllers pin vX.Y.Z</text>
+  <rect x="40" y="822" width="1200" height="150" rx="12" fill="#1b242c" stroke="#3d4d5c"/>
+  <text x="60" y="850" fill="#d7a6ff" font-family="ui-sans-serif, system-ui, sans-serif" font-size="13" font-weight="600">GHCR</text>
+  <rect x="60" y="868" width="540" height="76" rx="8" fill="#24323c" stroke="#d7a6ff"/>
+  <text x="330" y="900" fill="#f4f1ea" font-family="ui-sans-serif, system-ui, sans-serif" font-size="18" text-anchor="middle">staging / sha</text>
+  <text x="330" y="924" fill="#b7c0c8" font-family="ui-sans-serif, system-ui, sans-serif" font-size="13" text-anchor="middle">published on PR merge to main</text>
+  <rect x="680" y="868" width="540" height="76" rx="8" fill="#24323c" stroke="#d7a6ff"/>
+  <text x="950" y="900" fill="#f4f1ea" font-family="ui-sans-serif, system-ui, sans-serif" font-size="18" text-anchor="middle">vX.Y.Z / production</text>
+  <text x="950" y="924" fill="#b7c0c8" font-family="ui-sans-serif, system-ui, sans-serif" font-size="13" text-anchor="middle">manual semantic release; controllers pin vX.Y.Z</text>
 
-  <text x="40" y="792" fill="#b7c0c8" font-family="ui-sans-serif, system-ui, sans-serif" font-size="13">Flow: products publish images → GHCR. Nexus and Den pull pinned production images. La Passione, Nexus, and Den call DAPP over HTTP.</text>
-  <text x="40" y="818" fill="#8a949c" font-family="ui-sans-serif, system-ui, sans-serif" font-size="12">Source of truth for relationships: diagrams/target-architecture.mmd</text>
+  <text x="40" y="1012" fill="#b7c0c8" font-family="ui-sans-serif, system-ui, sans-serif" font-size="13">Flow: products publish images → GHCR. Nodes run on hosts. Nexus and Den pull pinned images and deploy onto their hosts.</text>
+  <text x="40" y="1036" fill="#b7c0c8" font-family="ui-sans-serif, system-ui, sans-serif" font-size="13">La Passione deploys Hermes onto the private Hermes host. All three nodes call DAPP over HTTP. DAPP host remains TBD.</text>
+  <text x="40" y="1068" fill="#8a949c" font-family="ui-sans-serif, system-ui, sans-serif" font-size="12">Source of truth for relationships: diagrams/target-architecture.mmd</text>
 </svg>

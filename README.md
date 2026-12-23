@@ -20,7 +20,7 @@ If a later change contradicts a locked decision, update the ADR here first.
 
 ## Target model in one paragraph
 
-Three **private nodes** decide where things run: **La Passione** (Hermes agents), **Nexus** (bigger Hetzner machine), and **Den** (private machines). **Product** repos build headless-first services and publish versioned images to GHCR. **Utils** repos hold shared knowledge and, later, shared agent skills. Product repos do not deploy themselves. Nexus and Den pull pinned production images.
+Three **private nodes** decide where things run, each on its **host** class: **La Passione** on the private Hermes host, **Nexus** on Hetzner machine(s) (target: a bigger Hetzner machine), and **Den** on the owner's private machine(s). **Product** repos build headless-first services and publish versioned images to GHCR. **Utils** repos hold shared knowledge and, later, shared agent skills. Product repos do not deploy themselves. Nodes deploy products onto those hosts; Nexus and Den pull pinned production images. DAPP host placement stays controller-chosen until OD-4 is decided.
 
 ![Target architecture](diagrams/target-architecture.png)
 
@@ -37,7 +37,7 @@ Read both in [`docs/taxonomy-and-ontology.md`](docs/taxonomy-and-ontology.md).
 
 | Doc | What it covers |
 |---|---|
-| [docs/target-architecture.md](docs/target-architecture.md) | Nodes, products, utils, and how they connect |
+| [docs/target-architecture.md](docs/target-architecture.md) | Nodes, hosts, products, utils, and how they connect |
 | [docs/taxonomy-and-ontology.md](docs/taxonomy-and-ontology.md) | Asset classes, members, concepts, and relationships |
 | [docs/current-state.md](docs/current-state.md) | Review of the org as of 2026-12-23 |
 | [docs/repo-classification.md](docs/repo-classification.md) | Every current Data Biz repo and its class |

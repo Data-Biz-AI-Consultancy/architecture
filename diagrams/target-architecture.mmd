@@ -10,6 +10,13 @@ flowchart TB
     den["Den"]
   end
 
+  subgraph hosts ["Hosts / machines"]
+    hermesHost["private Hermes host"]
+    hetznerMachines["Hetzner machine(s)"]
+    privateMachines["private machine(s)"]
+    dappPlace["DAPP placement: controller-chosen / TBD"]
+  end
+
   subgraph products ["Product repos"]
     dapp["DAPP"]
     cdb["cdb"]
@@ -40,6 +47,17 @@ flowchart TB
   nexus -->|pull pinned prod images| production
   den -->|pull pinned prod images| production
   laPassione -->|Hermes runtime| production
+
+  hermesHost -->|hosts| laPassione
+  hetznerMachines -->|hosts| nexus
+  privateMachines -->|hosts| den
+
+  laPassione -->|deploys Hermes| hermesHost
+  nexus -->|deploys products| hetznerMachines
+  den -->|deploys products| privateMachines
+
+  den -.->|OD-4| dappPlace
+  nexus -.->|OD-4| dappPlace
 
   laPassione -->|HTTP API| dapp
   nexus -->|HTTP API| dapp

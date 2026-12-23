@@ -14,4 +14,4 @@
 
 GitHub also renders the Mermaid diagrams in [docs/target-architecture.md](../docs/target-architecture.md) and [docs/taxonomy-and-ontology.md](../docs/taxonomy-and-ontology.md).
 
-Taxonomy groups assets. Ontology names the concepts and how they relate. The target architecture diagram shows the runtime flow among nodes, products, utils, and GHCR.
+Taxonomy groups assets. Ontology names the concepts and how they relate. The target architecture diagram shows the runtime flow among nodes, hosts, products, utils, and GHCR.
