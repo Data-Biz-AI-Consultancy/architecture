@@ -92,7 +92,7 @@ Read both in [`docs/taxonomy-and-ontology.md`](docs/taxonomy-and-ontology.md).
 | [docs/taxonomy-and-ontology.md](docs/taxonomy-and-ontology.md) | Asset classes, members, concepts, and relationships |
 | [docs/current-state.md](docs/current-state.md) | Review of the org as of 2026-12-23 |
 | [docs/repo-classification.md](docs/repo-classification.md) | Every current Data Biz repo and its class |
-| [docs/ci-cd-contract.md](docs/ci-cd-contract.md) | Staging / production image policy and controller rules |
+| [docs/ci-cd-contract.md](docs/ci-cd-contract.md) | Staging / production image policy and controller rules, including InShort GHCR packages |
 | [docs/rollout.md](docs/rollout.md) | Phased migration plan |
 | [docs/open-decisions.md](docs/open-decisions.md) | Decisions still TBD |
 | [rfc/](rfc/) | Proposed changes |
@@ -102,7 +102,7 @@ Read both in [`docs/taxonomy-and-ontology.md`](docs/taxonomy-and-ontology.md).
 
 - **Private nodes:** `la-passione`, `Regia`, `Den` (to be created)
 - **Utils:** this repo, later `skills`
-- **Products:** DAPP first, then CDB, InShort, LM-Artifacts, AI Biz, and the rest of the runnable services
+- **Products:** DAPP first, then CDB, InShort, LM-Artifacts, AI Biz, and the rest of the runnable services. InShort stays a satellite product. The locked target is publish-only GHCR images, with Regia deploying the hosted instance onto the current Fedora Hetzner box. See [ADR 0010](adr/0010-inshort-publish-and-regia-host.md). Implementation is in progress.
 
 Utils repos stay out of the product GHCR staging/release contract unless a later util becomes a real runtime tool.
 

@@ -24,7 +24,7 @@ Review date: **2026-12-23**. Visibility is the current GitHub visibility, not th
 | [DAPP](https://github.com/Data-Biz-AI-Consultancy/DAPP) | private | First product to become publish-only, then public |
 | [ai-biz](https://github.com/Data-Biz-AI-Consultancy/ai-biz) | private | AI-first workspace Product. Private until a LICENSE is added. See [ADR 0008](../adr/0008-ai-biz-workspace-product.md) and [ADR 0009](../adr/0009-ai-biz-github-slug.md) |
 | [cdb](https://github.com/Data-Biz-AI-Consultancy/cdb) | public | MIT. Closest current product to the GHCR contract |
-| [InShort](https://github.com/Data-Biz-AI-Consultancy/InShort) | private | Agent-first newsletter API. Still builds on the Hetzner box |
+| [InShort](https://github.com/Data-Biz-AI-Consultancy/InShort) | private | Agent-first newsletter API. Satellite product; Regia does not absorb the repo. MIT license locked. Publish-only GHCR target (`inshort` API, `inshort-web` UI). Hosted instance moves from CAX11 to the Regia Fedora box after cutover; implementation is in progress. GitHub visibility flip is a later operator step. See [ADR 0010](../adr/0010-inshort-publish-and-regia-host.md) |
 | [LM-Artifacts](https://github.com/Data-Biz-AI-Consultancy/LM-Artifacts) | public | MIT. API/MCP-first artifact drive. No CI yet |
 | [ravioli](https://github.com/Data-Biz-AI-Consultancy/ravioli) | public | Older local DWH / vibe-analytics. No LICENSE. Idle since mid-2026 |
 | [MeetingMinds](https://github.com/Data-Biz-AI-Consultancy/MeetingMinds) | public | Local meeting assistant. No LICENSE. UI-first |

@@ -50,12 +50,20 @@ Success criterion: a rebuilt Hermes host can recover agent durable data from DAP
 
 ## Phase 5 — standardize remaining product repos
 
-- Add the shared CI/release contract to InShort and LM-Artifacts first
-- Move InShort off host builds onto GHCR pulls via Regia or Den
-- Later: ravioli, MeetingMinds, LICENSE pass, GHCR namespace move into the org
-- OSS visibility changes only after the later cleanup decision
+The InShort contract is locked. See [ADR 0010](../adr/0010-inshort-publish-and-regia-host.md). Implementation is in progress. Production still runs on CAX11 until cutover.
 
-Success criterion: active products publish staging and production images; controllers pull those images.
+- Add the shared CI/release contract to InShort and LM-Artifacts first
+- InShort publishes `ghcr.io/data-biz-ai-consultancy/inshort` (API) and `ghcr.io/data-biz-ai-consultancy/inshort-web` (UI). Staging on merge to `main` publishes `:staging` and `:sha-*`. Manual semantic release publishes `:vX.Y.Z` and `:production`
+- The InShort product repo stops SSH, rsync, and compose-up
+- Regia pins `:vX.Y.Z` and deploys the hosted instance onto the current Fedora x64 box. InShort Caddy cannot bind 80/443 there. Regia Caddy fronts `inshort.databizaitech.com`
+- Images build `linux/amd64` for Fedora plus `linux/arm64` for OSS ARM self-host
+- InShort OSS license is MIT. The GitHub visibility flip is a later operator step
+- CAX11 is retired after cutover
+- Later: ravioli, MeetingMinds, LICENSE pass for remaining products, GHCR namespace move into the org
+- OSS visibility changes for remaining current private products only after the later cleanup decision
+- Runtime `jager_*` names and hostname `nexus.databizaitech.com` stay until the later production cutover
+
+Success criterion: active products publish staging and production images; controllers pull those images. For InShort, that also means Regia pins `:vX.Y.Z` on the Fedora box and CAX11 is retired after cutover.
 
 ## Phase 6 — create the skills Utils repo
 
