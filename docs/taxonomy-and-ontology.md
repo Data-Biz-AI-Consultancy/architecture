@@ -44,7 +44,7 @@ flowchart TB
 ```
 
 - **Nodes** own where things run: La Passione (Hermes agents + agent CI/CD), Regia (private operator monolith), Den (private-machine GitOps; not created yet).
-- **Products** own what gets built. Headless-first. They publish GHCR images and do not deploy themselves. AI Biz is the planned workspace Product.
+- **Products** own what gets built. Headless-first. They publish GHCR images and do not deploy themselves. AI Biz is the workspace Product in `ai-biz`.
 - **Utils** own shared knowledge: this `codice` repo, later `skills`.
 - **Other** holds the consultancy site, docs hosting, demo, stubs, and archived leftovers.
 
@@ -80,6 +80,6 @@ Locked relationships to keep in view:
 - Private nodes decide where workloads run. Regia and Den are Controllers: they deploy products by pulling pinned GHCR images. Regia is also the private operator monolith; CGE is an internal extension, not a Product. La Passione is a Node that runs Hermes agents; it is not a product controller.
 - Products publish images. PR merge publishes `:staging` and `:sha-*`. Manual semantic release publishes `:vX.Y.Z` and `:production`. Controllers pin `:vX.Y.Z`.
 - DAPP is the headless data-plane product. Den will deploy DAPP by pulling GHCR.
-- AI Biz is the planned workspace Product. Regia deploys the personal instance on Hetzner by pulling a pinned GHCR image.
+- AI Biz is the workspace Product in `ai-biz`. Regia deploys the personal instance on Hetzner by pulling a pinned GHCR image.
 - Primary consumers are Hermes agents first, then Regia and Den APIs.
 - Utils document nodes and products. They do not own hosts, runners, or production secrets.

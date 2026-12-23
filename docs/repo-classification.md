@@ -22,7 +22,7 @@ Review date: **2026-12-23**. Visibility is the current GitHub visibility, not th
 | Repo | Visibility | Notes |
 |---|---|---|
 | [DAPP](https://github.com/Data-Biz-AI-Consultancy/DAPP) | private | First product to become publish-only, then public |
-| AI Biz | not created | Planned AI-first workspace Product. Working name. GitHub slug is [OD-9](open-decisions.md). See [ADR 0008](../adr/0008-ai-biz-workspace-product.md) |
+| [ai-biz](https://github.com/Data-Biz-AI-Consultancy/ai-biz) | private | AI-first workspace Product. Private until a LICENSE is added. See [ADR 0008](../adr/0008-ai-biz-workspace-product.md) and [ADR 0009](../adr/0009-ai-biz-github-slug.md) |
 | [cdb](https://github.com/Data-Biz-AI-Consultancy/cdb) | public | MIT. Closest current product to the GHCR contract |
 | [InShort](https://github.com/Data-Biz-AI-Consultancy/InShort) | private | Agent-first newsletter API. Still builds on the Hetzner box |
 | [LM-Artifacts](https://github.com/Data-Biz-AI-Consultancy/LM-Artifacts) | public | MIT. API/MCP-first artifact drive. No CI yet |
