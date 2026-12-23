@@ -2,6 +2,58 @@
 
 Three private nodes own **where things run**. Those nodes run on **hosts** (machines). Product repos own **what gets built**. Utils repos own **shared knowledge and agent assets**.
 
+## Repo alignment
+
+This diagram lists every current Data Biz repository, plus the planned `Den` and `skills` repos, grouped by class.
+
+```mermaid
+flowchart TB
+  org["Data Biz repos"]
+
+  subgraph nodes ["Private nodes"]
+    laPassione["la-passione"]
+    nexus["nexus"]
+    den["Den: planned"]
+  end
+
+  subgraph utils ["Utils"]
+    codice["codice"]
+    skills["skills: planned"]
+  end
+
+  subgraph products ["Products"]
+    dapp["DAPP"]
+    cdb["cdb"]
+    cdbHub["cdb-hub"]
+    inshort["InShort"]
+    lmArtifacts["LM-Artifacts"]
+    ravioli["ravioli"]
+    meetingMinds["MeetingMinds"]
+    famigliaCore["famiglia-core"]
+    leadEnricher["lead-enricher: archived"]
+    cdbLineage["cdb-lineage-sync: archived"]
+  end
+
+  subgraph other ["Other"]
+    databiz["databiz"]
+    cdbHubDocs["cdb-hub-docs"]
+    famigliaDemo["famiglia-demo"]
+    mandamento["mandamento"]
+    famigliaNobile["famiglia-nobile"]
+    jagerDeployment["Jager-Deployment: archived"]
+    cognee["cognee_customized"]
+  end
+
+  org --> nodes
+  org --> utils
+  org --> products
+  org --> other
+```
+
+Inventory and visibility live in [repo-classification.md](repo-classification.md). Source: [`diagrams/repo-alignment.mmd`](../diagrams/repo-alignment.mmd).
+
+## Runtime overview
+
 ```mermaid
 flowchart TB
   subgraph utils ["Utils repos"]
@@ -185,7 +237,7 @@ Open placement question: whether Hetzner also runs a hosted DAPP instance, or DA
 
 ## Taxonomy and ontology
 
-The diagram above is the runtime overview. Two companion diagrams keep grouping and relationships separate:
+The repo alignment diagram lists every repository. The runtime overview shows how nodes, hosts, products, and GHCR connect. Two companion diagrams keep grouping and relationships separate:
 
 - [Taxonomy](taxonomy-and-ontology.md#taxonomy) shows the classification hierarchy: Organization → Nodes / Products / Utils / Other, with members under each class. Source: [`diagrams/taxonomy.mmd`](../diagrams/taxonomy.mmd).
 - [Ontology](taxonomy-and-ontology.md#ontology) shows concepts and relationships: Node, Product, Utils, Image, Release, Controller, Agent, API, GHCR, and Host. Source: [`diagrams/ontology.mmd`](../diagrams/ontology.mmd).

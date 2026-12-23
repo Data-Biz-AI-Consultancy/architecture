@@ -2,6 +2,7 @@
 
 | File | Purpose |
 |---|---|
+| [repo-alignment.mmd](repo-alignment.mmd) | Every Data Biz repo, grouped by class |
 | [target-architecture.mmd](target-architecture.mmd) | Editable Mermaid source of the target architecture |
 | [target-architecture.svg](target-architecture.svg) | Vector overview used in the README |
 | [target-architecture.png](target-architecture.png) | Raster export of the same overview |
@@ -14,4 +15,4 @@
 
 GitHub also renders the Mermaid diagrams in [docs/target-architecture.md](../docs/target-architecture.md) and [docs/taxonomy-and-ontology.md](../docs/taxonomy-and-ontology.md).
 
-Taxonomy groups assets. Ontology names the concepts and how they relate. The target architecture diagram shows the runtime flow among nodes, hosts, products, utils, and GHCR.
+Repo alignment lists every Data Biz repository by class. Taxonomy groups assets. Ontology names the concepts and how they relate. The target architecture diagram shows the runtime flow among nodes, hosts, products, utils, and GHCR.
