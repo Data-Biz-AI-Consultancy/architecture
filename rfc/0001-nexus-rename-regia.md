@@ -14,7 +14,7 @@ Name the private operator monolith **Regia**. Open the rename window that ADR 00
 
 [ADR 0004](../adr/0004-oss-and-rename-deferred.md) kept the current name during the controller refactor so identity work would not mix with deploy work. The naming discussion has now happened. The chosen name is **Regia**.
 
-**Regia** means direction of a play, film, or broadcast, and the function that runs the show. Spoken set: **La Passione / La Regia / Den**. The GitHub slug is `regia`.
+**Regia** means direction of a play, film, or broadcast, and the function that runs the show. Spoken set: **La Passione / La Regia / Den**. The GitHub slug is `Regia`.
 
 This proposal does not change the monolith decision. CGE stays inside the node. Satellite products stay separate. La Passione and Den stay separate private nodes.
 
@@ -62,4 +62,4 @@ Until that cutover, docs may mention Nexus and Jager as continuity names.
 
 ## Acceptance
 
-Accepted on 2026-12-23. See [ADR 0007](../adr/0007-regia-operator-monolith-name.md). The GitHub rename happens after those ADR updates land.
+Accepted on 2026-12-23. See [ADR 0007](../adr/0007-regia-operator-monolith-name.md). The GitHub rename happens after those ADR updates land. On 2026-12-24 the GitHub slug casing became `Regia`.

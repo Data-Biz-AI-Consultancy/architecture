@@ -2,6 +2,7 @@
 
 - Status: Accepted
 - Date: 2026-12-23
+- Amended: 2026-12-24
 - Related: [RFC 0001](../rfc/0001-nexus-rename-regia.md), [OD-2](../docs/open-decisions.md)
 
 ## Context
@@ -11,10 +12,10 @@
 ## Decision
 
 - The private operator monolith is named **Regia**.
-- The GitHub slug is `regia`.
+- The GitHub slug is `Regia`.
 - Spoken set: **La Passione / La Regia / Den**.
 - `Command Center` is unused.
-- The GitHub repository is `regia`, formerly `nexus`. GitHub keeps the old URL as a redirect.
+- The GitHub repository is `Regia`, formerly `regia` and `nexus`. GitHub keeps the old URLs as redirects.
 - Runtime hostname `nexus.databizaitech.com`, GHCR `jager`, compose `jager-main`, and Docker network `jager_network` stay until a later production cutover.
 
 ## Consequences

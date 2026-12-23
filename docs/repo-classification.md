@@ -7,7 +7,7 @@ Review date: **2026-12-23**. Visibility is the current GitHub visibility, not th
 | Repo | Visibility | Role |
 |---|---|---|
 | [la-passione](https://github.com/Data-Biz-AI-Consultancy/la-passione) | private | Hermes agents and agent CI/CD |
-| [regia](https://github.com/Data-Biz-AI-Consultancy/regia) | private | Private operator monolith and Hetzner deploy. Formerly `nexus`. Owns CGE as an internal extension. |
+| [Regia](https://github.com/Data-Biz-AI-Consultancy/Regia) | private | Private operator monolith and Hetzner deploy. Formerly `nexus`. Owns CGE as an internal extension. |
 | Den | not created | Private-machine GitOps controller |
 
 ## Utils

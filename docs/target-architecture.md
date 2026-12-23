@@ -25,11 +25,11 @@ flowchart TB
   subgraph core ["Private nodes"]
     direction LR
     laPassione["la-passione"]
-    regia["regia"]
+    regia["Regia"]
     den["Den: planned"]
   end
 
-  subgraph regiaExt ["regia extensions"]
+  subgraph regiaExt ["Regia extensions"]
     cge["CGE"]
     n8n["n8n / operator workflows"]
   end
@@ -142,9 +142,9 @@ Today it is a thin wrapper around `nousresearch/hermes-agent`. Merges to `main` 
 
 ### Regia
 
-Repo: [regia](https://github.com/Data-Biz-AI-Consultancy/regia)
+Repo: [Regia](https://github.com/Data-Biz-AI-Consultancy/Regia)
 
-Formerly `nexus`. GitHub keeps the old URL as a redirect.
+Formerly `nexus`. GitHub keeps the old URLs as redirects.
 
 - Always private
 - Private operator monolith, not only a GitOps controller
@@ -159,7 +159,7 @@ flowchart LR
   hermes["La Passione / Hermes"]
   cge["CGE"]
   buffer["Buffer"]
-  regiaMono["regia"]
+  regiaMono["Regia"]
 
   hermes -->|request content| cge
   regiaMono -->|owns| cge

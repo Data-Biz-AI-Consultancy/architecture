@@ -46,11 +46,11 @@ flowchart TB
   subgraph core ["Private nodes"]
     direction LR
     laPassione["la-passione"]
-    regia["regia"]
+    regia["Regia"]
     den["Den: planned"]
   end
 
-  subgraph regiaExt ["regia extensions"]
+  subgraph regiaExt ["Regia extensions"]
     cge["CGE"]
     n8n["n8n / operator workflows"]
   end
@@ -100,7 +100,7 @@ Read both in [`docs/taxonomy-and-ontology.md`](docs/taxonomy-and-ontology.md).
 
 ## Repo classes
 
-- **Private nodes:** `la-passione`, `regia`, `Den` (to be created)
+- **Private nodes:** `la-passione`, `Regia`, `Den` (to be created)
 - **Utils:** this repo, later `skills`
 - **Products:** DAPP first, then CDB, InShort, LM-Artifacts, AI Biz, and the rest of the runnable services
 
