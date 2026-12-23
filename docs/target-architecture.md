@@ -62,7 +62,7 @@ flowchart TB
 
   subgraph nodes ["Private nodes"]
     laPassione["La Passione"]
-    nexus["Nexus"]
+    nexus["Nexus: operator monolith"]
     den["Den"]
   end
 

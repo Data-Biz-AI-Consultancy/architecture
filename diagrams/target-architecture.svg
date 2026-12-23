@@ -30,7 +30,7 @@
   <text x="240" y="356" fill="#b7c0c8" font-family="ui-sans-serif, system-ui, sans-serif" font-size="13" text-anchor="middle">Hermes agents + agent CI/CD</text>
   <rect x="460" y="300" width="360" height="76" rx="8" fill="#24323c" stroke="#f0c36a"/>
   <text x="640" y="332" fill="#f4f1ea" font-family="ui-sans-serif, system-ui, sans-serif" font-size="18" text-anchor="middle">Nexus</text>
-  <text x="640" y="356" fill="#b7c0c8" font-family="ui-sans-serif, system-ui, sans-serif" font-size="13" text-anchor="middle">GitOps for Hetzner machine(s)</text>
+  <text x="640" y="356" fill="#b7c0c8" font-family="ui-sans-serif, system-ui, sans-serif" font-size="13" text-anchor="middle">operator monolith · Hetzner · CGE</text>
   <rect x="860" y="300" width="360" height="76" rx="8" fill="#24323c" stroke="#f0c36a"/>
   <text x="1040" y="332" fill="#f4f1ea" font-family="ui-sans-serif, system-ui, sans-serif" font-size="18" text-anchor="middle">Den</text>
   <text x="1040" y="356" fill="#b7c0c8" font-family="ui-sans-serif, system-ui, sans-serif" font-size="13" text-anchor="middle">GitOps for private machine(s)</text>
@@ -78,7 +78,7 @@
   <text x="950" y="900" fill="#f4f1ea" font-family="ui-sans-serif, system-ui, sans-serif" font-size="18" text-anchor="middle">vX.Y.Z / production</text>
   <text x="950" y="924" fill="#b7c0c8" font-family="ui-sans-serif, system-ui, sans-serif" font-size="13" text-anchor="middle">manual semantic release; controllers pin vX.Y.Z</text>
 
-  <text x="40" y="1012" fill="#b7c0c8" font-family="ui-sans-serif, system-ui, sans-serif" font-size="13">Flow: products publish images → GHCR. Nodes run on hosts. Nexus and Den pull pinned images and deploy onto their hosts.</text>
+  <text x="40" y="1012" fill="#b7c0c8" font-family="ui-sans-serif, system-ui, sans-serif" font-size="13">Flow: products publish images → GHCR. Nexus is the operator monolith. Nexus and Den pull pinned images and deploy onto their hosts.</text>
   <text x="40" y="1036" fill="#b7c0c8" font-family="ui-sans-serif, system-ui, sans-serif" font-size="13">La Passione deploys Hermes onto the private Hermes host. All three nodes call DAPP over HTTP. DAPP host remains TBD.</text>
   <text x="40" y="1068" fill="#8a949c" font-family="ui-sans-serif, system-ui, sans-serif" font-size="12">Source of truth for relationships: diagrams/target-architecture.mmd</text>
 </svg>

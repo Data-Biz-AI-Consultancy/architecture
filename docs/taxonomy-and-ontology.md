@@ -75,7 +75,7 @@ flowchart LR
 
 Locked relationships to keep in view:
 
-- Private nodes decide where workloads run. Nexus and Den are Controllers: they deploy products by pulling pinned GHCR images. La Passione is a Node that runs Hermes agents; it is not a product controller.
+- Private nodes decide where workloads run. Nexus and Den are Controllers: they deploy products by pulling pinned GHCR images. Nexus is also the private operator monolith; CGE is an internal extension, not a Product. The Nexus name is temporary. La Passione is a Node that runs Hermes agents; it is not a product controller.
 - Products publish images. PR merge publishes `:staging` and `:sha-*`. Manual semantic release publishes `:vX.Y.Z` and `:production`. Controllers pin `:vX.Y.Z`.
 - DAPP is the headless data-plane product. Den will deploy DAPP by pulling GHCR.
 - Primary consumers are Hermes agents first, then Nexus and Den APIs.

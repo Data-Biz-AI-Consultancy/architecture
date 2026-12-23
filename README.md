@@ -115,6 +115,6 @@ Pushes and pull requests run a Markdown lint check. Pull requests can merge only
 
 ## Status
 
-Phase 0 of the rollout: decisions are recorded. Implementation of Den, the DAPP publish-only split, and the Nexus controller refactor has not started.
+Phase 0 of the rollout: decisions are recorded. Implementation of Den, the DAPP publish-only split, and the Nexus operator-monolith refactor has not started.
 
 Review date: **2026-12-23**.
