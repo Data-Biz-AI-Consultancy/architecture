@@ -7,7 +7,7 @@ Review date: **2026-12-23**. Visibility is the current GitHub visibility, not th
 | Repo | Visibility | Role |
 |---|---|---|
 | [la-passione](https://github.com/Data-Biz-AI-Consultancy/la-passione) | private | Hermes agents and agent CI/CD |
-| [nexus](https://github.com/Data-Biz-AI-Consultancy/nexus) | private | Hetzner GitOps controller; rename deferred |
+| [nexus](https://github.com/Data-Biz-AI-Consultancy/nexus) | private | Private operator monolith and Hetzner deploy. Temporary name; rename needs a separate discussion. Owns CGE as an internal extension. |
 | Den | not created | Private-machine GitOps controller |
 
 ## Utils

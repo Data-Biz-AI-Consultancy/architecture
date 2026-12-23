@@ -27,15 +27,17 @@ Success criterion: DAPP can publish `:staging` and `:vX.Y.Z` without owning a se
 
 Success criterion: Den can redeploy current DAPP without the DAPP repo owning deploy.
 
-## Phase 3 — refactor Nexus into a Hetzner controller
+## Phase 3 — refactor Nexus into the private operator monolith
 
-- Make Nexus deploy Nexus/Hetzner services only
+- Keep Nexus as the private operator monolith and Hetzner deploy owner
+- Keep CGE inside Nexus as an extension between Hermes and Buffer
+- Stop absorbing satellite products into Nexus
 - Update n8n callers to current DAPP routes (`POST /run/ingest`, `POST /run/transform`, lake memory APIs)
 - Point hosted n8n at the DAPP URL that actually exists after the host split
-- Leave `jager_*` runtime names until a dedicated rename window
+- Leave the Nexus rename and `jager_*` runtime names until a dedicated naming discussion
 - Remove stale DAPP/CDB deploy docs and the CDB dispatch to `Jager-Deployment`
 
-Success criterion: Nexus no longer checks out or deploys DAPP, and n8n talks to the current DAPP API.
+Success criterion: Nexus owns the operator stack, CGE is an internal extension, satellite products stay separate, and n8n talks to the current DAPP API.
 
 ## Phase 4 — tighten La Passione
 

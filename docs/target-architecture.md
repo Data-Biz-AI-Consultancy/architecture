@@ -28,7 +28,13 @@ flowchart TB
     den["Den: planned"]
   end
 
+  subgraph nexusExt ["nexus extensions"]
+    cge["CGE"]
+    n8n["n8n / operator workflows"]
+  end
+
   satellites -->|extend the private core| core
+  nexus --> nexusExt
 
   subgraph support ["Utils and other repos"]
     codice["codice"]
@@ -135,12 +141,28 @@ Today it is a thin wrapper around `nousresearch/hermes-agent`. Merges to `main` 
 Repo: [nexus](https://github.com/Data-Biz-AI-Consultancy/nexus)
 
 - Always private
-- Owns CI/CD onto Hetzner machine(s)
-- Pulls pinned production images from product repos
-- Keeps n8n as a Nexus-owned runtime until a later product split
-- Rename to Core is deferred
+- Private operator monolith, not only a GitOps controller
+- Temporary name. `Command Center` is a placeholder. The real name needs a separate discussion
+- Owns the private operator stack: Hermes-facing ops, CGE, n8n, and CI/CD onto Hetzner machine(s)
+- Pulls pinned production images from satellite product repos and calls their APIs
+- Does not absorb satellite products such as CDB, DAPP, or InShort
 
-Target placement is a bigger Hetzner machine. That machine is not standing yet. Today Nexus still runs on the current Hetzner 4GB Fedora box (runner `hetzner-fsn1`), and it still mixes n8n product code, leftover `jager_*` names, a stale DAPP deploy path, and CDB leftovers.
+CGE is an internal extension of this monolith. It sits between Hermes and Buffer:
+
+```mermaid
+flowchart LR
+  hermes["La Passione / Hermes"]
+  cge["CGE"]
+  buffer["Buffer"]
+  nexusMono["nexus"]
+
+  hermes -->|request content| cge
+  nexusMono -->|owns| cge
+  nexusMono -->|optional schedule trigger| cge
+  cge -->|publish or queue| buffer
+```
+
+Target placement is a bigger Hetzner machine. That machine is not standing yet. Today Nexus still runs on the current Hetzner 4GB Fedora box (runner `hetzner-fsn1`), and it still mixes n8n product code, leftover `jager_*` names, a stale DAPP deploy path, and CDB leftovers. See [ADR 0006](../adr/0006-nexus-operator-monolith.md).
 
 ### Den
 

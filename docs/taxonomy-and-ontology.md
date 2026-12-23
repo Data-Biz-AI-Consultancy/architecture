@@ -42,7 +42,7 @@ flowchart TB
   other --> leftovers["Jager-Deployment, cognee_customized"]
 ```
 
-- **Nodes** own where things run: La Passione (Hermes agents + agent CI/CD), Nexus (Hetzner GitOps; rename deferred), Den (private-machine GitOps; not created yet).
+- **Nodes** own where things run: La Passione (Hermes agents + agent CI/CD), Nexus (private operator monolith; temporary name), Den (private-machine GitOps; not created yet).
 - **Products** own what gets built. Headless-first. They publish GHCR images and do not deploy themselves.
 - **Utils** own shared knowledge: this `codice` repo, later `skills`.
 - **Other** holds the consultancy site, docs hosting, demo, stubs, and archived leftovers.
