@@ -48,7 +48,7 @@ Utils repos stay out of the product GHCR staging/release contract unless a later
 
 ## Visibility
 
-This repository is **private**. It currently names hosts, runners, and deploy ownership. Open-sourcing it is a later decision, after those operational details are either removed or accepted as public.
+This repository is **public**. It documents hosts, runners, and deploy ownership by design.
 
 ## Status
 

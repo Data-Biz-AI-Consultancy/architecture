@@ -9,9 +9,9 @@ Org-wide decisions were previously scattered across chat, node READMEs, and stal
 
 ## Decision
 
-- Create private Utils repo `architecture`.
+- Create Utils repo `architecture`. It was created private; the accepted decision going forward is that it is public.
 - Store target architecture, current-state review, contracts, rollout, and ADRs here.
-- Keep the repo private while it describes hosts, runners, and deploy ownership.
+- Keep architecture public. It documents hosts, runners, and deploy ownership by design.
 - Create `skills` later, after the CI contract is stable.
 
 ## Consequences
