@@ -6,7 +6,7 @@ This is the migration order agreed on 2026-12-23. Later phases start only after 
 
 Status: **done in this repo**
 
-- Utils repo `architecture` exists and is public
+- Utils repo `codice` exists and is public. It was created as `architecture`, then renamed.
 - Record the three-node model, product vs utils split, image tag policy, DAPP/Den split, Nexus rename deferred, OSS deferred
 
 ## Phase 1 — make DAPP a publish-only product

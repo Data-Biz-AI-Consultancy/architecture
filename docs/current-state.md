@@ -57,7 +57,7 @@ A Den pull of today’s DAPP `:production` image would not match lake-first `mai
 
 ### Shared knowledge is fragmented
 
-There are 36 repo-local `SKILL.md` files under `.agents/skills/`. Several La Passione and Nexus skills still describe deleted files or `jager-*` names. There was no architecture repo for org-wide decisions.
+There are 36 repo-local `SKILL.md` files under `.agents/skills/`. Several La Passione and Nexus skills still describe deleted files or `jager-*` names. There was no org-wide decisions repo. That home is now `codice`.
 
 ## Current GHCR packages
 

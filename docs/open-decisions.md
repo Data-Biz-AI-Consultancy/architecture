@@ -15,6 +15,6 @@ These items were left TBD on 2026-12-23. Do not treat a guess in another repo as
 
 | ID | Decision | Resolution |
 |---|---|---|
-| OD-7 | `architecture` visibility | Closed: `architecture` is public. It documents hosts, runners, and deploy ownership by design. See [ADR 0005](../adr/0005-architecture-repo.md). |
+| OD-7 | `codice` visibility | Closed: `codice` is public. It documents hosts, runners, and deploy ownership by design. See [ADR 0005](../adr/0005-codice-repo.md). |
 
 When an open decision is closed, add an ADR and update this table.

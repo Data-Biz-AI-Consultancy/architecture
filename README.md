@@ -1,8 +1,8 @@
-# architecture
+# codice
 
-Org-wide architecture and deployment decisions for [Data Biz - AI Consultancy](https://github.com/Data-Biz-AI-Consultancy).
+The code of [Data Biz - AI Consultancy](https://github.com/Data-Biz-AI-Consultancy): org architecture, ADRs, RFCs, and deployment contracts.
 
-This is a **Utils** repo. It documents how the organisation is structured. It does not deploy services, hold host secrets, or publish product images.
+This is a **Utils** repo. It documents how the organisation is structured and how that structure is allowed to change. It does not deploy services, hold host secrets, or publish product images.
 
 ## Why this repo exists
 
@@ -12,11 +12,12 @@ This repo is the single place for:
 
 - the target architecture
 - the current-state review that motivated it
+- RFCs for proposed changes
 - architecture decision records (ADRs)
 - the product CI/CD and controller contracts
 - the phased rollout
 
-If a later change contradicts a locked decision, update the ADR here first.
+An RFC is a proposal. An ADR is a ruling. If a later change contradicts a locked decision, open an RFC, then update the ADR here.
 
 ## Target model in one paragraph
 
@@ -44,6 +45,7 @@ Read both in [`docs/taxonomy-and-ontology.md`](docs/taxonomy-and-ontology.md).
 | [docs/ci-cd-contract.md](docs/ci-cd-contract.md) | Staging / production image policy and controller rules |
 | [docs/rollout.md](docs/rollout.md) | Phased migration plan |
 | [docs/open-decisions.md](docs/open-decisions.md) | Decisions still TBD |
+| [rfc/](rfc/) | Proposed changes |
 | [adr/](adr/) | Locked decisions |
 
 ## Repo classes

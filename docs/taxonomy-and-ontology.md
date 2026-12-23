@@ -32,7 +32,7 @@ flowchart TB
   products --> agentFacing["Agent-facing: InShort, LM-Artifacts"]
   products --> stale["Older / stale: ravioli, MeetingMinds, famiglia-core, lead-enricher, cdb-lineage-sync"]
 
-  utils --> architecture["architecture"]
+  utils --> codice["codice"]
   utils --> skills["skills"]
 
   other --> site["databiz"]
@@ -44,7 +44,7 @@ flowchart TB
 
 - **Nodes** own where things run: La Passione (Hermes agents + agent CI/CD), Nexus (Hetzner GitOps; rename deferred), Den (private-machine GitOps; not created yet).
 - **Products** own what gets built. Headless-first. They publish GHCR images and do not deploy themselves.
-- **Utils** own shared knowledge: this architecture repo, later `skills`.
+- **Utils** own shared knowledge: this `codice` repo, later `skills`.
 - **Other** holds the consultancy site, docs hosting, demo, stubs, and archived leftovers.
 
 ## Ontology

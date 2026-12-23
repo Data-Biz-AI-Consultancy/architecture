@@ -5,7 +5,7 @@ Three private nodes own **where things run**. Those nodes run on **hosts** (mach
 ```mermaid
 flowchart TB
   subgraph utils ["Utils repos"]
-    architecture["architecture"]
+    codice["codice"]
     skills["skills"]
   end
 
@@ -34,8 +34,8 @@ flowchart TB
     production["vX.Y.Z / production"]
   end
 
-  architecture -.->|conventions| nodes
-  architecture -.->|conventions| products
+  codice -.->|conventions| nodes
+  codice -.->|conventions| products
   skills -.->|shared agent skills| laPassione
   skills -.->|shared agent skills| products
 
@@ -151,9 +151,9 @@ Primary consumers, in order:
 
 Utils publish documents and skill packages. They do not own hosts, runners, or production secrets.
 
-### architecture (this repo)
+### codice (this repo)
 
-Org map, ADRs, image policy, classification, and deploy ownership.
+Org map, ADRs, RFCs, image policy, classification, and deploy ownership.
 
 ### skills (later)
 
