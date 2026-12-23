@@ -58,6 +58,10 @@ Utils repos stay out of the product GHCR staging/release contract unless a later
 
 This repository is **public**. It documents hosts, runners, and deploy ownership by design.
 
+## CI
+
+Pushes and pull requests run a Markdown lint check. Pull requests can merge only after that check passes.
+
 ## Status
 
 Phase 0 of the rollout: decisions are recorded. Implementation of Den, the DAPP publish-only split, and the Nexus controller refactor has not started.

@@ -61,6 +61,8 @@ Utils CI is lighter:
 
 No GHCR publish by default.
 
+This repo runs Markdown lint on every push and pull request. `main` requires that check before a pull request can merge.
+
 ## Controllers: Nexus and Den
 
 Both controllers:

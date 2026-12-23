@@ -1,0 +1,12 @@
+{
+  // Simple docs lint: keep structure and table/list hygiene.
+  // Line length is not enforced; architecture prose and tables run long.
+  "config": {
+    "default": true,
+    "MD013": false,
+    "MD060": false
+  },
+  "globs": [
+    "**/*.md"
+  ]
+}
