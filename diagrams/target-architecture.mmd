@@ -6,7 +6,7 @@ flowchart TB
 
   subgraph nodes ["Private nodes"]
     laPassione["La Passione"]
-    nexus["Nexus: operator monolith"]
+    regia["Regia: operator monolith"]
     den["Den"]
   end
 
@@ -44,21 +44,21 @@ flowchart TB
   inshort -->|manual semantic release| production
   otherProducts -->|manual semantic release| production
 
-  nexus -->|pull pinned prod images| production
+  regia -->|pull pinned prod images| production
   den -->|pull pinned prod images| production
   laPassione -->|Hermes runtime| production
 
   hermesHost -->|hosts| laPassione
-  hetznerMachines -->|hosts| nexus
+  hetznerMachines -->|hosts| regia
   privateMachines -->|hosts| den
 
   laPassione -->|deploys Hermes| hermesHost
-  nexus -->|deploys products| hetznerMachines
+  regia -->|deploys products| hetznerMachines
   den -->|deploys products| privateMachines
 
   den -.->|OD-4| dappPlace
-  nexus -.->|OD-4| dappPlace
+  regia -.->|OD-4| dappPlace
 
   laPassione -->|HTTP API| dapp
-  nexus -->|HTTP API| dapp
+  regia -->|HTTP API| dapp
   den -->|HTTP API| dapp

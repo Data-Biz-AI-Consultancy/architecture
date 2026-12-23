@@ -6,7 +6,7 @@ This is a **Utils** repo. It documents how the organisation is structured and ho
 
 ## Why this repo exists
 
-Data Biz grew as a set of loosely coupled GitHub repos: products, demos, a consultancy site, and a few private control planes. Deploy ownership, image publishing, and naming drifted (`Jager` / `Nexus`, `famiglia-core` / `la-passione`, DAPP deploying itself while Nexus still had a stale DAPP path).
+Data Biz grew as a set of loosely coupled GitHub repos: products, demos, a consultancy site, and a few private control planes. Deploy ownership, image publishing, and naming drifted (`Jager` / `Nexus`, `famiglia-core` / `la-passione`, DAPP deploying itself while the operator monolith still had a stale DAPP path).
 
 This repo is the single place for:
 
@@ -21,7 +21,7 @@ An RFC is a proposal. An ADR is a ruling. If a later change contradicts a locked
 
 ## Target model in one paragraph
 
-Three **private nodes** decide where things run, each on its **host** class: **La Passione** on the private Hermes host, **Nexus** on Hetzner machine(s) (target: a bigger Hetzner machine), and **Den** on the owner's private machine(s). Nexus is the private operator monolith: CGE and n8n live there as extensions. The Nexus name is temporary. **Product** repos build headless-first services and publish versioned images to GHCR. **Utils** repos hold shared knowledge and, later, shared agent skills. Product repos do not deploy themselves. Nodes deploy products onto those hosts; Nexus and Den pull pinned production images. DAPP host placement stays controller-chosen until OD-4 is decided.
+Three **private nodes** decide where things run, each on its **host** class: **La Passione** on the private Hermes host, **Regia** on Hetzner machine(s) (target: a bigger Hetzner machine), and **Den** on the owner's private machine(s). Regia is the private operator monolith: CGE and n8n live there as extensions. **Product** repos build headless-first services and publish versioned images to GHCR. **Utils** repos hold shared knowledge and, later, shared agent skills. Product repos do not deploy themselves. Nodes deploy products onto those hosts; Regia and Den pull pinned production images. DAPP host placement stays controller-chosen until OD-4 is decided.
 
 ## Repo alignment
 
@@ -45,17 +45,17 @@ flowchart TB
   subgraph core ["Private nodes"]
     direction LR
     laPassione["la-passione"]
-    nexus["nexus"]
+    regia["regia"]
     den["Den: planned"]
   end
 
-  subgraph nexusExt ["nexus extensions"]
+  subgraph regiaExt ["regia extensions"]
     cge["CGE"]
     n8n["n8n / operator workflows"]
   end
 
   satellites -->|extend the private core| core
-  nexus --> nexusExt
+  regia --> regiaExt
 
   subgraph support ["Utils and other repos"]
     codice["codice"]
@@ -99,7 +99,7 @@ Read both in [`docs/taxonomy-and-ontology.md`](docs/taxonomy-and-ontology.md).
 
 ## Repo classes
 
-- **Private nodes:** `la-passione`, `nexus`, `Den` (to be created)
+- **Private nodes:** `la-passione`, `regia`, `Den` (to be created)
 - **Utils:** this repo, later `skills`
 - **Products:** DAPP first, then CDB, InShort, LM-Artifacts, and the rest of the runnable services
 
@@ -115,6 +115,6 @@ Pushes and pull requests run a Markdown lint check. Pull requests can merge only
 
 ## Status
 
-Phase 0 of the rollout: decisions are recorded. Implementation of Den, the DAPP publish-only split, and the Nexus operator-monolith refactor has not started.
+Phase 0 of the rollout: decisions are recorded. Implementation of Den, the DAPP publish-only split, and the Regia operator-monolith refactor has not started.
 
 Review date: **2026-12-23**.

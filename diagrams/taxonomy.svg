@@ -27,9 +27,9 @@
   <text x="176" y="358" fill="#8a949c" font-family="ui-sans-serif, system-ui, sans-serif" font-size="12" text-anchor="middle">always private</text>
 
   <rect x="52" y="394" width="248" height="104" rx="8" fill="#24323c" stroke="#f0c36a"/>
-  <text x="176" y="430" fill="#f4f1ea" font-family="ui-sans-serif, system-ui, sans-serif" font-size="18" text-anchor="middle">Nexus</text>
+  <text x="176" y="430" fill="#f4f1ea" font-family="ui-sans-serif, system-ui, sans-serif" font-size="18" text-anchor="middle">Regia</text>
   <text x="176" y="454" fill="#b7c0c8" font-family="ui-sans-serif, system-ui, sans-serif" font-size="13" text-anchor="middle">private operator monolith</text>
-  <text x="176" y="474" fill="#8a949c" font-family="ui-sans-serif, system-ui, sans-serif" font-size="12" text-anchor="middle">temporary name</text>
+  <text x="176" y="474" fill="#8a949c" font-family="ui-sans-serif, system-ui, sans-serif" font-size="12" text-anchor="middle">Hetzner deploy owner</text>
 
   <rect x="52" y="510" width="248" height="104" rx="8" fill="#24323c" stroke="#f0c36a"/>
   <text x="176" y="546" fill="#f4f1ea" font-family="ui-sans-serif, system-ui, sans-serif" font-size="18" text-anchor="middle">Den</text>
@@ -39,7 +39,7 @@
   <text x="56" y="656" fill="#8a949c" font-family="ui-sans-serif, system-ui, sans-serif" font-size="12">Private nodes decide deploy</text>
   <text x="56" y="674" fill="#8a949c" font-family="ui-sans-serif, system-ui, sans-serif" font-size="12">ownership. They stay private.</text>
   <text x="56" y="704" fill="#8a949c" font-family="ui-sans-serif, system-ui, sans-serif" font-size="12">La Passione runs Hermes.</text>
-  <text x="56" y="722" fill="#8a949c" font-family="ui-sans-serif, system-ui, sans-serif" font-size="12">Nexus owns CGE and n8n.</text>
+  <text x="56" y="722" fill="#8a949c" font-family="ui-sans-serif, system-ui, sans-serif" font-size="12">Regia owns CGE and n8n.</text>
   <text x="56" y="740" fill="#8a949c" font-family="ui-sans-serif, system-ui, sans-serif" font-size="12">Den deploys product images.</text>
 
   <!-- Products -->

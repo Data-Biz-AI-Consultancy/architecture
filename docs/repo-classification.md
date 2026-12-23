@@ -7,7 +7,7 @@ Review date: **2026-12-23**. Visibility is the current GitHub visibility, not th
 | Repo | Visibility | Role |
 |---|---|---|
 | [la-passione](https://github.com/Data-Biz-AI-Consultancy/la-passione) | private | Hermes agents and agent CI/CD |
-| [nexus](https://github.com/Data-Biz-AI-Consultancy/nexus) | private | Private operator monolith and Hetzner deploy. Temporary name; rename needs a separate discussion. Owns CGE as an internal extension. |
+| [nexus](https://github.com/Data-Biz-AI-Consultancy/nexus) | private | Node name **Regia**. Private operator monolith and Hetzner deploy. GitHub rename to `regia` follows this decision. Owns CGE as an internal extension. |
 | Den | not created | Private-machine GitOps controller |
 
 ## Utils
@@ -41,7 +41,7 @@ Review date: **2026-12-23**. Visibility is the current GitHub visibility, not th
 | [famiglia-demo](https://github.com/Data-Biz-AI-Consultancy/famiglia-demo) | public | Demo/ops stack for the old Famiglia runtime |
 | [mandamento](https://github.com/Data-Biz-AI-Consultancy/mandamento) | public | Empty stub |
 | [famiglia-nobile](https://github.com/Data-Biz-AI-Consultancy/famiglia-nobile) | private | Empty stub |
-| [Jager-Deployment](https://github.com/Data-Biz-AI-Consultancy/Jager-Deployment) | private, archived | Historical GitOps; moved to Nexus |
+| [Jager-Deployment](https://github.com/Data-Biz-AI-Consultancy/Jager-Deployment) | private, archived | Historical GitOps; moved to Regia |
 | [cognee_customized](https://github.com/Data-Biz-AI-Consultancy/cognee_customized) | public | Unmodified Cognee fork, behind upstream |
 
 ## Classification rules

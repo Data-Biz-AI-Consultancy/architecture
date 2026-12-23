@@ -24,17 +24,17 @@ flowchart TB
   subgraph core ["Private nodes"]
     direction LR
     laPassione["la-passione"]
-    nexus["nexus"]
+    regia["regia"]
     den["Den: planned"]
   end
 
-  subgraph nexusExt ["nexus extensions"]
+  subgraph regiaExt ["regia extensions"]
     cge["CGE"]
     n8n["n8n / operator workflows"]
   end
 
   satellites -->|extend the private core| core
-  nexus --> nexusExt
+  regia --> regiaExt
 
   subgraph support ["Utils and other repos"]
     codice["codice"]
@@ -62,7 +62,7 @@ flowchart TB
 
   subgraph nodes ["Private nodes"]
     laPassione["La Passione"]
-    nexus["Nexus: operator monolith"]
+    regia["Regia: operator monolith"]
     den["Den"]
   end
 
@@ -100,23 +100,23 @@ flowchart TB
   inshort -->|manual semantic release| production
   otherProducts -->|manual semantic release| production
 
-  nexus -->|pull pinned prod images| production
+  regia -->|pull pinned prod images| production
   den -->|pull pinned prod images| production
   laPassione -->|Hermes runtime| production
 
   hermesHost -->|hosts| laPassione
-  hetznerMachines -->|hosts| nexus
+  hetznerMachines -->|hosts| regia
   privateMachines -->|hosts| den
 
   laPassione -->|deploys Hermes| hermesHost
-  nexus -->|deploys products| hetznerMachines
+  regia -->|deploys products| hetznerMachines
   den -->|deploys products| privateMachines
 
   den -.->|OD-4| dappPlace
-  nexus -.->|OD-4| dappPlace
+  regia -.->|OD-4| dappPlace
 
   laPassione -->|HTTP API| dapp
-  nexus -->|HTTP API| dapp
+  regia -->|HTTP API| dapp
   den -->|HTTP API| dapp
 ```
 
@@ -136,13 +136,14 @@ Repo: [la-passione](https://github.com/Data-Biz-AI-Consultancy/la-passione)
 
 Today it is a thin wrapper around `nousresearch/hermes-agent`. Merges to `main` semantic-release and SSH-deploy onto that private Linux host. The exact machine name is not documented. Live agent profiles sit on the host volume, not in git.
 
-### Nexus
+### Regia
 
 Repo: [nexus](https://github.com/Data-Biz-AI-Consultancy/nexus)
 
+Node name: **Regia**. GitHub rename to `regia` follows this decision.
+
 - Always private
 - Private operator monolith, not only a GitOps controller
-- Temporary name. `Command Center` is a placeholder. The real name needs a separate discussion
 - Owns the private operator stack: Hermes-facing ops, CGE, n8n, and CI/CD onto Hetzner machine(s)
 - Pulls pinned production images from satellite product repos and calls their APIs
 - Does not absorb satellite products such as CDB, DAPP, or InShort
@@ -154,22 +155,22 @@ flowchart LR
   hermes["La Passione / Hermes"]
   cge["CGE"]
   buffer["Buffer"]
-  nexusMono["nexus"]
+  regiaMono["regia"]
 
   hermes -->|request content| cge
-  nexusMono -->|owns| cge
-  nexusMono -->|optional schedule trigger| cge
+  regiaMono -->|owns| cge
+  regiaMono -->|optional schedule trigger| cge
   cge -->|publish or queue| buffer
 ```
 
-Target placement is a bigger Hetzner machine. That machine is not standing yet. Today Nexus still runs on the current Hetzner 4GB Fedora box (runner `hetzner-fsn1`), and it still mixes n8n product code, leftover `jager_*` names, a stale DAPP deploy path, and CDB leftovers. See [ADR 0006](../adr/0006-nexus-operator-monolith.md).
+Target placement is a bigger Hetzner machine. That machine is not standing yet. Today Regia still runs on the current Hetzner 4GB Fedora box (runner `hetzner-fsn1`), and it still mixes n8n product code, leftover `jager_*` names, a stale DAPP deploy path, and CDB leftovers. See [ADR 0006](../adr/0006-nexus-operator-monolith.md).
 
 ### Den
 
 Repo: to be created (`Den` or `The-Den`)
 
 - Always private
-- Same job as Nexus, scoped to the owner's private machine(s)
+- Same job as Regia, scoped to the owner's private machine(s)
 - Takes the CI/CD and secrets currently in the DAPP release workflow
 - First deployed product: DAPP, pulled from GHCR, unless [OD-4](open-decisions.md) places a hosted DAPP instance on Hetzner as well
 
@@ -182,7 +183,7 @@ Hosts are the machines that receive deploys. Ontology: **Host hosts Node**. The 
 | Node | Target host | Current note |
 |---|---|---|
 | La Passione | private Hermes host | SSH deploy to a private Linux host. Hostname is not documented. |
-| Nexus | Hetzner machine(s) | Target is a bigger Hetzner machine. Current runner `hetzner-fsn1` is on the 4GB Fedora box. |
+| Regia | Hetzner machine(s) | Target is a bigger Hetzner machine. Current runner `hetzner-fsn1` is on the 4GB Fedora box. |
 | Den | private machine(s) | Not created yet. Current closest target is DAPP runner `fedora`. |
 
 DAPP placement is controller-chosen / TBD. Open decision [OD-4](open-decisions.md) still asks whether Hetzner also runs a hosted DAPP instance, or DAPP lives only on Den. Until that is decided, product images stay environment-agnostic and the controller chooses the host.
@@ -204,14 +205,14 @@ Default for every runnable product that is not one of the three nodes:
   - PR merge to `main` publishes `ghcr.io/data-biz-ai-consultancy/<repo>:staging` and `:sha-*`
   - Manual semantic release publishes `:vX.Y.Z` and `:production`
   - Product repos do not deploy themselves
-- Nexus and Den pin `:vX.Y.Z`, never a floating `:production` tag
+- Regia and Den pin `:vX.Y.Z`, never a floating `:production` tag
 
 DAPP is the first product to follow this split: public image publisher, no self-hosted deploy.
 
 Primary consumers, in order:
 
 1. Hermes agents on La Passione
-2. Nexus APIs / n8n
+2. Regia APIs / n8n
 3. Den-hosted local APIs
 
 ## Utils repos
@@ -224,7 +225,7 @@ Org map, ADRs, RFCs, image policy, classification, and deploy ownership.
 
 ### skills (later)
 
-Org-wide coding-agent and Hermes operator skills: shared release contract, Den deploy, Nexus deploy, cross-repo consumption rules.
+Org-wide coding-agent and Hermes operator skills: shared release contract, Den deploy, Regia deploy, cross-repo consumption rules.
 
 Skill ownership:
 
@@ -232,14 +233,14 @@ Skill ownership:
 - Shared skills move to `skills`
 - Runtime Hermes skill packages stay in DAPP lake storage under `hermes/{instance}/skills/`
 
-These are not Utils: `databiz`, `cdb-hub-docs`, `famiglia-demo`, Nexus n8n workflows.
+These are not Utils: `databiz`, `cdb-hub-docs`, `famiglia-demo`, Regia n8n workflows.
 
 ## Runtime split
 
 ```mermaid
 flowchart LR
   hermes["La Passione on private Hermes host"]
-  hetzner["Nexus on Hetzner machine(s)"]
+  hetzner["Regia on Hetzner machine(s)"]
   privateDen["Den on private machine(s)"]
   dappApi["DAPP HTTP API"]
 

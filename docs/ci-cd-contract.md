@@ -43,7 +43,7 @@ The API image alone is not the stack. DAPP, for example, also needs SeaweedFS or
 
 ### Pins and platforms
 
-- Nexus and Den pin `:vX.Y.Z`
+- Regia and Den pin `:vX.Y.Z`
 - Floating `:production` is an alias, not a deploy pin
 - Build multi-arch when a Den machine may be Apple Silicon
 - DAPP production is currently `linux/amd64` only
@@ -63,7 +63,7 @@ No GHCR publish by default.
 
 This repo runs Markdown lint on every push and pull request. `main` requires that check before a pull request can merge.
 
-## Controllers: Nexus and Den
+## Controllers: Regia and Den
 
 Both controllers:
 
@@ -73,7 +73,7 @@ Both controllers:
 - Smoke `/healthz` and any product-specific ready check
 - Never rebuild product images on the host
 
-### Nexus
+### Regia
 
 - Private operator monolith and Hetzner deploy owner
 - Own CGE, n8n, and other operator extensions
@@ -90,12 +90,12 @@ Both controllers:
 ### La Passione
 
 - Deploy Hermes only
-- Call DAPP / Nexus / Den over HTTP
+- Call DAPP / Regia / Den over HTTP
 - Do not become a second GitOps hub
 
 ## Network
 
-Replace hardcoded `jager_network` with a node-local network name owned by Nexus or Den. Product compose should accept the network name as config.
+Replace hardcoded `jager_network` with a node-local network name owned by Regia or Den. Product compose should accept the network name as config.
 
 ## Secrets
 

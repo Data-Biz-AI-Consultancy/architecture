@@ -1,6 +1,6 @@
 <svg xmlns="http://www.w3.org/2000/svg" width="1280" height="1120" viewBox="0 0 1280 1120" role="img" aria-labelledby="title desc">
   <title id="title">Data Biz target architecture</title>
-  <desc id="desc">Utils repos guide private nodes and product repos. Nodes run on hosts. Product repos publish staging and production images to GHCR. Nexus and Den pull pinned production images and deploy products onto their hosts. La Passione deploys Hermes onto the private Hermes host. DAPP placement is controller-chosen until OD-4 is decided.</desc>
+  <desc id="desc">Utils repos guide private nodes and product repos. Nodes run on hosts. Product repos publish staging and production images to GHCR. Regia and Den pull pinned production images and deploy products onto their hosts. La Passione deploys Hermes onto the private Hermes host. DAPP placement is controller-chosen until OD-4 is decided.</desc>
   <defs>
     <marker id="arrowGold" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
       <path d="M 0 0 L 10 5 L 0 10 z" fill="#f0c36a"/>
@@ -29,7 +29,7 @@
   <text x="240" y="332" fill="#f4f1ea" font-family="ui-sans-serif, system-ui, sans-serif" font-size="18" text-anchor="middle">La Passione</text>
   <text x="240" y="356" fill="#b7c0c8" font-family="ui-sans-serif, system-ui, sans-serif" font-size="13" text-anchor="middle">Hermes agents + agent CI/CD</text>
   <rect x="460" y="300" width="360" height="76" rx="8" fill="#24323c" stroke="#f0c36a"/>
-  <text x="640" y="332" fill="#f4f1ea" font-family="ui-sans-serif, system-ui, sans-serif" font-size="18" text-anchor="middle">Nexus</text>
+  <text x="640" y="332" fill="#f4f1ea" font-family="ui-sans-serif, system-ui, sans-serif" font-size="18" text-anchor="middle">Regia</text>
   <text x="640" y="356" fill="#b7c0c8" font-family="ui-sans-serif, system-ui, sans-serif" font-size="13" text-anchor="middle">operator monolith · Hetzner · CGE</text>
   <rect x="860" y="300" width="360" height="76" rx="8" fill="#24323c" stroke="#f0c36a"/>
   <text x="1040" y="332" fill="#f4f1ea" font-family="ui-sans-serif, system-ui, sans-serif" font-size="18" text-anchor="middle">Den</text>
@@ -46,7 +46,7 @@
   <text x="240" y="554" fill="#b7c0c8" font-family="ui-sans-serif, system-ui, sans-serif" font-size="13" text-anchor="middle">hosts La Passione; Hermes deploy</text>
   <rect x="460" y="498" width="360" height="76" rx="8" fill="#24323c" stroke="#d4a574"/>
   <text x="640" y="530" fill="#f4f1ea" font-family="ui-sans-serif, system-ui, sans-serif" font-size="18" text-anchor="middle">Hetzner machine(s)</text>
-  <text x="640" y="554" fill="#b7c0c8" font-family="ui-sans-serif, system-ui, sans-serif" font-size="13" text-anchor="middle">hosts Nexus; target bigger machine</text>
+  <text x="640" y="554" fill="#b7c0c8" font-family="ui-sans-serif, system-ui, sans-serif" font-size="13" text-anchor="middle">hosts Regia; target bigger machine</text>
   <rect x="860" y="498" width="360" height="76" rx="8" fill="#24323c" stroke="#d4a574"/>
   <text x="1040" y="530" fill="#f4f1ea" font-family="ui-sans-serif, system-ui, sans-serif" font-size="18" text-anchor="middle">private machine(s)</text>
   <text x="1040" y="554" fill="#b7c0c8" font-family="ui-sans-serif, system-ui, sans-serif" font-size="13" text-anchor="middle">hosts Den; owner private machines</text>
@@ -78,7 +78,7 @@
   <text x="950" y="900" fill="#f4f1ea" font-family="ui-sans-serif, system-ui, sans-serif" font-size="18" text-anchor="middle">vX.Y.Z / production</text>
   <text x="950" y="924" fill="#b7c0c8" font-family="ui-sans-serif, system-ui, sans-serif" font-size="13" text-anchor="middle">manual semantic release; controllers pin vX.Y.Z</text>
 
-  <text x="40" y="1012" fill="#b7c0c8" font-family="ui-sans-serif, system-ui, sans-serif" font-size="13">Flow: products publish images → GHCR. Nexus is the operator monolith. Nexus and Den pull pinned images and deploy onto their hosts.</text>
+  <text x="40" y="1012" fill="#b7c0c8" font-family="ui-sans-serif, system-ui, sans-serif" font-size="13">Flow: products publish images → GHCR. Regia is the operator monolith. Regia and Den pull pinned images and deploy onto their hosts.</text>
   <text x="40" y="1036" fill="#b7c0c8" font-family="ui-sans-serif, system-ui, sans-serif" font-size="13">La Passione deploys Hermes onto the private Hermes host. All three nodes call DAPP over HTTP. DAPP host remains TBD.</text>
   <text x="40" y="1068" fill="#8a949c" font-family="ui-sans-serif, system-ui, sans-serif" font-size="12">Source of truth for relationships: diagrams/target-architecture.mmd</text>
 </svg>

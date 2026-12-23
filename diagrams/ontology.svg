@@ -1,6 +1,6 @@
 <svg xmlns="http://www.w3.org/2000/svg" width="1480" height="1120" viewBox="0 0 1480 1120" role="img" aria-labelledby="title desc">
   <title id="title">Data Biz ontology</title>
-  <desc id="desc">Concepts and relationships in the Data Biz architecture. Nodes, products, utils, images, releases, controllers, agents, APIs, GHCR, and hosts, plus instance typing for La Passione, Nexus, Den, and DAPP.</desc>
+  <desc id="desc">Concepts and relationships in the Data Biz architecture. Nodes, products, utils, images, releases, controllers, agents, APIs, GHCR, and hosts, plus instance typing for La Passione, Regia, Den, and DAPP.</desc>
   <defs>
     <marker id="arrowGold" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="8" markerHeight="8" orient="auto-start-reverse">
       <path d="M 0 0 L 10 5 L 0 10 z" fill="#f0c36a"/>
@@ -32,7 +32,7 @@
   <text x="590" y="183" fill="#b7c0c8" font-family="ui-sans-serif, system-ui, sans-serif" font-size="13">Hermes agents + agent CI/CD. Not a product controller.</text>
 
   <rect x="60" y="218" width="210" height="54" rx="8" fill="#24323c" stroke="#f0c36a" stroke-dasharray="5 4"/>
-  <text x="165" y="251" fill="#f4f1ea" font-family="ui-sans-serif, system-ui, sans-serif" font-size="16" text-anchor="middle">Nexus</text>
+  <text x="165" y="251" fill="#f4f1ea" font-family="ui-sans-serif, system-ui, sans-serif" font-size="16" text-anchor="middle">Regia</text>
   <path d="M270 245 H390" fill="none" stroke="#f0c36a" stroke-width="1.8" marker-end="url(#arrowGold)"/>
   <text x="330" y="236" fill="#f0c36a" font-family="ui-sans-serif, system-ui, sans-serif" font-size="12" text-anchor="middle">is a</text>
   <rect x="390" y="218" width="180" height="54" rx="8" fill="#24323c" stroke="#f0c36a"/>
@@ -41,7 +41,7 @@
   <text x="630" y="236" fill="#f0c36a" font-family="ui-sans-serif, system-ui, sans-serif" font-size="12" text-anchor="middle">is a</text>
   <rect x="690" y="218" width="180" height="54" rx="8" fill="#24323c" stroke="#f0c36a"/>
   <text x="780" y="251" fill="#f4f1ea" font-family="ui-sans-serif, system-ui, sans-serif" font-size="16" text-anchor="middle">Node</text>
-  <text x="890" y="251" fill="#b7c0c8" font-family="ui-sans-serif, system-ui, sans-serif" font-size="13">Operator monolith. Temporary name. Owns CGE.</text>
+  <text x="890" y="251" fill="#b7c0c8" font-family="ui-sans-serif, system-ui, sans-serif" font-size="13">Operator monolith. Owns CGE.</text>
 
   <rect x="60" y="286" width="210" height="54" rx="8" fill="#24323c" stroke="#f0c36a" stroke-dasharray="5 4"/>
   <text x="165" y="319" fill="#f4f1ea" font-family="ui-sans-serif, system-ui, sans-serif" font-size="16" text-anchor="middle">Den</text>
@@ -147,10 +147,10 @@
   <rect x="950" y="894" width="180" height="54" rx="8" fill="#24323c" stroke="#8eb6ff"/>
   <text x="1040" y="927" fill="#f4f1ea" font-family="ui-sans-serif, system-ui, sans-serif" font-size="16" text-anchor="middle">API</text>
   <text x="1150" y="918" fill="#b7c0c8" font-family="ui-sans-serif, system-ui, sans-serif" font-size="13">Primary consumers:</text>
-  <text x="1150" y="938" fill="#b7c0c8" font-family="ui-sans-serif, system-ui, sans-serif" font-size="13">Hermes, then Nexus/Den APIs.</text>
+  <text x="1150" y="938" fill="#b7c0c8" font-family="ui-sans-serif, system-ui, sans-serif" font-size="13">Hermes, then Regia/Den APIs.</text>
 
   <text x="40" y="1014" fill="#b7c0c8" font-family="ui-sans-serif, system-ui, sans-serif" font-size="13">Ontology answers: what a Node, Product, Controller, Image, Release, Agent, API, GHCR, Host, and Utils are, and how they relate.</text>
-  <text x="40" y="1040" fill="#8a949c" font-family="ui-sans-serif, system-ui, sans-serif" font-size="12">Dashed boxes are instances. La Passione is a Node. Nexus and Den are Controllers. DAPP is a Product. Grouping lives in the taxonomy diagram.</text>
+  <text x="40" y="1040" fill="#8a949c" font-family="ui-sans-serif, system-ui, sans-serif" font-size="12">Dashed boxes are instances. La Passione is a Node. Regia and Den are Controllers. DAPP is a Product. Grouping lives in the taxonomy diagram.</text>
   <text x="40" y="1066" fill="#8a949c" font-family="ui-sans-serif, system-ui, sans-serif" font-size="12">Source of truth for relationships: diagrams/ontology.mmd · Grouping: diagrams/taxonomy.svg · Runtime overview: diagrams/target-architecture.svg</text>
   <text x="40" y="1092" fill="#8a949c" font-family="ui-sans-serif, system-ui, sans-serif" font-size="12">Review date: 2026-12-23</text>
 </svg>

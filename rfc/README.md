@@ -14,10 +14,10 @@ RFCs are proposed changes to the Data Biz code: architecture, contracts, repo cl
 3. If accepted, add or update an ADR and the affected docs.
 4. If rejected, close the RFC and leave the current ADRs unchanged.
 
-Accepted decisions move to [`adr/`](../adr/). [ADR 0006](../adr/0006-nexus-operator-monolith.md) records that Nexus is the private operator monolith and that CGE stays inside it.
+Accepted decisions move to [`adr/`](../adr/). [ADR 0006](../adr/0006-nexus-operator-monolith.md) records that Regia is the private operator monolith and that CGE stays inside it. [ADR 0007](../adr/0007-regia-operator-monolith-name.md) records the name.
 
-## Open RFCs
+## RFC index
 
 | RFC | Title | Status |
 |---|---|---|
-| [0001](0001-nexus-rename-regia.md) | Name the operator monolith Regia | Proposed |
+| [0001](0001-nexus-rename-regia.md) | Name the operator monolith Regia | Accepted |

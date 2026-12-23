@@ -24,7 +24,7 @@ flowchart TB
   org --> other["Other"]
 
   nodes --> laPassione["La Passione"]
-  nodes --> nexus["Nexus"]
+  nodes --> regia["Regia"]
   nodes --> den["Den"]
 
   products --> dataPlane["Data plane: DAPP"]
@@ -42,7 +42,7 @@ flowchart TB
   other --> leftovers["Jager-Deployment, cognee_customized"]
 ```
 
-- **Nodes** own where things run: La Passione (Hermes agents + agent CI/CD), Nexus (private operator monolith; temporary name), Den (private-machine GitOps; not created yet).
+- **Nodes** own where things run: La Passione (Hermes agents + agent CI/CD), Regia (private operator monolith), Den (private-machine GitOps; not created yet).
 - **Products** own what gets built. Headless-first. They publish GHCR images and do not deploy themselves.
 - **Utils** own shared knowledge: this `codice` repo, later `skills`.
 - **Other** holds the consultancy site, docs hosting, demo, stubs, and archived leftovers.
@@ -68,15 +68,15 @@ flowchart LR
   Agent -->|consumes| API
   LaPassione["La Passione"] -->|is a| Node
   LaPassione -->|runs| Agent
-  Nexus -->|is a| Controller
+  Regia -->|is a| Controller
   Den -->|is a| Controller
   DAPP -->|is a| Product
 ```
 
 Locked relationships to keep in view:
 
-- Private nodes decide where workloads run. Nexus and Den are Controllers: they deploy products by pulling pinned GHCR images. Nexus is also the private operator monolith; CGE is an internal extension, not a Product. The Nexus name is temporary. La Passione is a Node that runs Hermes agents; it is not a product controller.
+- Private nodes decide where workloads run. Regia and Den are Controllers: they deploy products by pulling pinned GHCR images. Regia is also the private operator monolith; CGE is an internal extension, not a Product. La Passione is a Node that runs Hermes agents; it is not a product controller.
 - Products publish images. PR merge publishes `:staging` and `:sha-*`. Manual semantic release publishes `:vX.Y.Z` and `:production`. Controllers pin `:vX.Y.Z`.
 - DAPP is the headless data-plane product. Den will deploy DAPP by pulling GHCR.
-- Primary consumers are Hermes agents first, then Nexus and Den APIs.
+- Primary consumers are Hermes agents first, then Regia and Den APIs.
 - Utils document nodes and products. They do not own hosts, runners, or production secrets.

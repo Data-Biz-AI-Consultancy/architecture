@@ -15,17 +15,17 @@ flowchart TB
   subgraph core ["Private nodes"]
     direction LR
     laPassione["la-passione"]
-    nexus["nexus"]
+    regia["regia"]
     den["Den: planned"]
   end
 
-  subgraph nexusExt ["nexus extensions"]
+  subgraph regiaExt ["regia extensions"]
     cge["CGE"]
     n8n["n8n / operator workflows"]
   end
 
   satellites -->|extend the private core| core
-  nexus --> nexusExt
+  regia --> regiaExt
 
   subgraph support ["Utils and other repos"]
     codice["codice"]
