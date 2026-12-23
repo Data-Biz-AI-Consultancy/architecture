@@ -4,27 +4,13 @@ Three private nodes own **where things run**. Those nodes run on **hosts** (mach
 
 ## Repo alignment
 
-This diagram lists every current Data Biz repository, plus the planned `Den` and `skills` repos, grouped by class.
+The three private nodes sit at the center. Product repos are satellites: people can use them, self-host them, and contribute to them. `cdb-hub` stays a private SaaS extension on `cdb`. Utils and other repos sit outside that core/satellite model.
 
 ```mermaid
 flowchart TB
-  org["Data Biz repos"]
-
-  subgraph nodes ["Private nodes"]
-    laPassione["la-passione"]
-    nexus["nexus"]
-    den["Den: planned"]
-  end
-
-  subgraph utils ["Utils"]
-    codice["codice"]
-    skills["skills: planned"]
-  end
-
-  subgraph products ["Products"]
+  subgraph satellites ["Satellite products: use, self-host, contribute"]
     dapp["DAPP"]
     cdb["cdb"]
-    cdbHub["cdb-hub"]
     inshort["InShort"]
     lmArtifacts["LM-Artifacts"]
     ravioli["ravioli"]
@@ -32,9 +18,21 @@ flowchart TB
     famigliaCore["famiglia-core"]
     leadEnricher["lead-enricher: archived"]
     cdbLineage["cdb-lineage-sync: archived"]
+    cdbHub["cdb-hub: private SaaS on cdb"]
   end
 
-  subgraph other ["Other"]
+  subgraph core ["Private nodes"]
+    direction LR
+    laPassione["la-passione"]
+    nexus["nexus"]
+    den["Den: planned"]
+  end
+
+  satellites -->|extend the private core| core
+
+  subgraph support ["Utils and other repos"]
+    codice["codice"]
+    skills["skills: planned"]
     databiz["databiz"]
     cdbHubDocs["cdb-hub-docs"]
     famigliaDemo["famiglia-demo"]
@@ -43,11 +41,6 @@ flowchart TB
     jagerDeployment["Jager-Deployment: archived"]
     cognee["cognee_customized"]
   end
-
-  org --> nodes
-  org --> utils
-  org --> products
-  org --> other
 ```
 
 Inventory and visibility live in [repo-classification.md](repo-classification.md). Source: [`diagrams/repo-alignment.mmd`](../diagrams/repo-alignment.mmd).
