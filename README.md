@@ -26,11 +26,19 @@ Three **private nodes** decide where things run: **La Passione** (Hermes agents)
 
 The editable source is [`diagrams/target-architecture.mmd`](diagrams/target-architecture.mmd). Vector and raster exports live in [`diagrams/`](diagrams/). GitHub also renders the Mermaid version in [`docs/target-architecture.md`](docs/target-architecture.md).
 
+Two companion diagrams keep classification and relationships distinct:
+
+- **Taxonomy** groups org assets: Nodes, Products, Utils, and Other. See [`diagrams/taxonomy.png`](diagrams/taxonomy.png).
+- **Ontology** names the concepts and how they relate: Node, Product, Controller, Image, Release, Agent, API, GHCR, and Host. See [`diagrams/ontology.png`](diagrams/ontology.png).
+
+Read both in [`docs/taxonomy-and-ontology.md`](docs/taxonomy-and-ontology.md).
+
 ## Start here
 
 | Doc | What it covers |
 |---|---|
 | [docs/target-architecture.md](docs/target-architecture.md) | Nodes, products, utils, and how they connect |
+| [docs/taxonomy-and-ontology.md](docs/taxonomy-and-ontology.md) | Asset classes, members, concepts, and relationships |
 | [docs/current-state.md](docs/current-state.md) | Review of the org as of 2026-12-23 |
 | [docs/repo-classification.md](docs/repo-classification.md) | Every current Data Biz repo and its class |
 | [docs/ci-cd-contract.md](docs/ci-cd-contract.md) | Staging / production image policy and controller rules |

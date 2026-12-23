@@ -1,0 +1,52 @@
+flowchart TB
+  org["Organization: Data Biz"]
+
+  org --> nodes["Nodes"]
+  org --> products["Products"]
+  org --> utils["Utils"]
+  org --> other["Other"]
+
+  subgraph nodesGroup ["Nodes — where things run"]
+    laPassione["La Passione: Hermes agents + agent CI/CD"]
+    nexus["Nexus: Hetzner GitOps; rename deferred"]
+    den["Den: private-machine GitOps; not created yet"]
+  end
+
+  subgraph productsGroup ["Products — what gets built"]
+    subgraph dataPlane ["Data plane"]
+      dapp["DAPP"]
+    end
+    subgraph crm ["CRM"]
+      cdb["cdb"]
+      cdbHub["cdb-hub"]
+    end
+    subgraph agentFacing ["Agent-facing apps"]
+      inshort["InShort"]
+      lmArtifacts["LM-Artifacts"]
+    end
+    subgraph stale ["Older / stale products"]
+      ravioli["ravioli"]
+      meetingMinds["MeetingMinds"]
+      famigliaCore["famiglia-core"]
+      leadEnricher["lead-enricher (archived)"]
+      cdbLineage["cdb-lineage-sync (archived)"]
+    end
+  end
+
+  subgraph utilsGroup ["Utils — shared knowledge"]
+    architecture["architecture"]
+    skills["skills (later)"]
+  end
+
+  subgraph otherGroup ["Other — outside the three classes"]
+    databiz["databiz: consultancy site"]
+    cdbHubDocs["cdb-hub-docs: docs hosting"]
+    famigliaDemo["famiglia-demo: demo"]
+    stubs["stubs: mandamento, famiglia-nobile"]
+    leftovers["archived / leftovers: Jager-Deployment, cognee_customized"]
+  end
+
+  nodes --> nodesGroup
+  products --> productsGroup
+  utils --> utilsGroup
+  other --> otherGroup

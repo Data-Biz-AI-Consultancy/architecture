@@ -1,0 +1,38 @@
+flowchart TB
+  subgraph types ["Concepts"]
+    Utils["Utils"]
+    Node["Node"]
+    Controller["Controller"]
+    Host["Host"]
+    Agent["Agent"]
+    Product["Product"]
+    API["API"]
+    Image["Image"]
+    Release["Release"]
+    GHCR["GHCR"]
+  end
+
+  subgraph instances ["Instances"]
+    laPassione["La Passione"]
+    nexus["Nexus"]
+    den["Den"]
+    dapp["DAPP"]
+  end
+
+  Utils -->|documents| Node
+  Utils -->|documents| Product
+  Controller -->|is a| Node
+  Node -->|runs on| Host
+  Controller -->|deploys| Product
+  Controller -->|pins| Release
+  Product -->|publishes| Image
+  Product -->|exposes| API
+  Release -->|identifies| Image
+  Image -->|stored in| GHCR
+  Agent -->|consumes| API
+  Agent -->|runs on| laPassione
+
+  laPassione -->|is a| Node
+  nexus -->|is a| Controller
+  den -->|is a| Controller
+  dapp -->|is a| Product

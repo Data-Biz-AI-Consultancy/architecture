@@ -142,3 +142,12 @@ flowchart LR
 ```
 
 Open placement question: whether Hetzner also runs a hosted DAPP instance, or DAPP lives only on Den. Until that is decided, product images stay environment-agnostic and the controller chooses the host.
+
+## Taxonomy and ontology
+
+The diagram above is the runtime overview. Two companion diagrams keep grouping and relationships separate:
+
+- [Taxonomy](taxonomy-and-ontology.md#taxonomy) shows the classification hierarchy: Organization → Nodes / Products / Utils / Other, with members under each class. Source: [`diagrams/taxonomy.mmd`](../diagrams/taxonomy.mmd).
+- [Ontology](taxonomy-and-ontology.md#ontology) shows concepts and relationships: Node, Product, Utils, Image, Release, Controller, Agent, API, GHCR, and Host. Source: [`diagrams/ontology.mmd`](../diagrams/ontology.mmd).
+
+Taxonomy answers what kinds of assets exist. Ontology answers what those things are and how they relate. Neither diagram changes the locked model on this page.

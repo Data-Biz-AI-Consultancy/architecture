@@ -1,0 +1,156 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1480" height="1120" viewBox="0 0 1480 1120" role="img" aria-labelledby="title desc">
+  <title id="title">Data Biz ontology</title>
+  <desc id="desc">Concepts and relationships in the Data Biz architecture. Nodes, products, utils, images, releases, controllers, agents, APIs, GHCR, and hosts, plus instance typing for La Passione, Nexus, Den, and DAPP.</desc>
+  <defs>
+    <marker id="arrowGold" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="8" markerHeight="8" orient="auto-start-reverse">
+      <path d="M 0 0 L 10 5 L 0 10 z" fill="#f0c36a"/>
+    </marker>
+    <marker id="arrowBlue" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="8" markerHeight="8" orient="auto-start-reverse">
+      <path d="M 0 0 L 10 5 L 0 10 z" fill="#8eb6ff"/>
+    </marker>
+    <marker id="arrowTeal" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="8" markerHeight="8" orient="auto-start-reverse">
+      <path d="M 0 0 L 10 5 L 0 10 z" fill="#8fd3c8"/>
+    </marker>
+    <marker id="arrowPurple" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="8" markerHeight="8" orient="auto-start-reverse">
+      <path d="M 0 0 L 10 5 L 0 10 z" fill="#d7a6ff"/>
+    </marker>
+  </defs>
+  <rect width="1480" height="1120" fill="#0f1419"/>
+  <text x="40" y="48" fill="#f4f1ea" font-family="ui-sans-serif, system-ui, sans-serif" font-size="28" font-weight="600">Data Biz ontology</text>
+  <text x="40" y="76" fill="#b7c0c8" font-family="ui-sans-serif, system-ui, sans-serif" font-size="14">Concepts and relationships. Types are solid. Instances are dashed. This diagram shows what things are and how they relate.</text>
+
+  <!-- Typing -->
+  <rect x="40" y="104" width="1400" height="250" rx="12" fill="#1b242c" stroke="#3d4d5c"/>
+  <text x="60" y="130" fill="#f4f1ea" font-family="ui-sans-serif, system-ui, sans-serif" font-size="12" font-weight="600">INSTANCE TYPING</text>
+
+  <rect x="60" y="150" width="210" height="54" rx="8" fill="#24323c" stroke="#f0c36a" stroke-dasharray="5 4"/>
+  <text x="165" y="183" fill="#f4f1ea" font-family="ui-sans-serif, system-ui, sans-serif" font-size="16" text-anchor="middle">La Passione</text>
+  <path d="M270 177 H390" fill="none" stroke="#f0c36a" stroke-width="1.8" marker-end="url(#arrowGold)"/>
+  <text x="330" y="168" fill="#f0c36a" font-family="ui-sans-serif, system-ui, sans-serif" font-size="12" text-anchor="middle">is a</text>
+  <rect x="390" y="150" width="180" height="54" rx="8" fill="#24323c" stroke="#f0c36a"/>
+  <text x="480" y="183" fill="#f4f1ea" font-family="ui-sans-serif, system-ui, sans-serif" font-size="16" text-anchor="middle">Node</text>
+  <text x="590" y="183" fill="#b7c0c8" font-family="ui-sans-serif, system-ui, sans-serif" font-size="13">Hermes agents + agent CI/CD. Not a product controller.</text>
+
+  <rect x="60" y="218" width="210" height="54" rx="8" fill="#24323c" stroke="#f0c36a" stroke-dasharray="5 4"/>
+  <text x="165" y="251" fill="#f4f1ea" font-family="ui-sans-serif, system-ui, sans-serif" font-size="16" text-anchor="middle">Nexus</text>
+  <path d="M270 245 H390" fill="none" stroke="#f0c36a" stroke-width="1.8" marker-end="url(#arrowGold)"/>
+  <text x="330" y="236" fill="#f0c36a" font-family="ui-sans-serif, system-ui, sans-serif" font-size="12" text-anchor="middle">is a</text>
+  <rect x="390" y="218" width="180" height="54" rx="8" fill="#24323c" stroke="#f0c36a"/>
+  <text x="480" y="251" fill="#f4f1ea" font-family="ui-sans-serif, system-ui, sans-serif" font-size="16" text-anchor="middle">Controller</text>
+  <path d="M570 245 H690" fill="none" stroke="#f0c36a" stroke-width="1.8" marker-end="url(#arrowGold)"/>
+  <text x="630" y="236" fill="#f0c36a" font-family="ui-sans-serif, system-ui, sans-serif" font-size="12" text-anchor="middle">is a</text>
+  <rect x="690" y="218" width="180" height="54" rx="8" fill="#24323c" stroke="#f0c36a"/>
+  <text x="780" y="251" fill="#f4f1ea" font-family="ui-sans-serif, system-ui, sans-serif" font-size="16" text-anchor="middle">Node</text>
+  <text x="890" y="251" fill="#b7c0c8" font-family="ui-sans-serif, system-ui, sans-serif" font-size="13">Hetzner GitOps. Rename deferred.</text>
+
+  <rect x="60" y="286" width="210" height="54" rx="8" fill="#24323c" stroke="#f0c36a" stroke-dasharray="5 4"/>
+  <text x="165" y="319" fill="#f4f1ea" font-family="ui-sans-serif, system-ui, sans-serif" font-size="16" text-anchor="middle">Den</text>
+  <path d="M270 313 H390" fill="none" stroke="#f0c36a" stroke-width="1.8" marker-end="url(#arrowGold)"/>
+  <text x="330" y="304" fill="#f0c36a" font-family="ui-sans-serif, system-ui, sans-serif" font-size="12" text-anchor="middle">is a</text>
+  <rect x="390" y="286" width="180" height="54" rx="8" fill="#24323c" stroke="#f0c36a"/>
+  <text x="480" y="319" fill="#f4f1ea" font-family="ui-sans-serif, system-ui, sans-serif" font-size="16" text-anchor="middle">Controller</text>
+  <path d="M570 313 H690" fill="none" stroke="#f0c36a" stroke-width="1.8" marker-end="url(#arrowGold)"/>
+  <text x="630" y="304" fill="#f0c36a" font-family="ui-sans-serif, system-ui, sans-serif" font-size="12" text-anchor="middle">is a</text>
+  <rect x="690" y="286" width="180" height="54" rx="8" fill="#24323c" stroke="#f0c36a"/>
+  <text x="780" y="319" fill="#f4f1ea" font-family="ui-sans-serif, system-ui, sans-serif" font-size="16" text-anchor="middle">Node</text>
+  <text x="890" y="319" fill="#b7c0c8" font-family="ui-sans-serif, system-ui, sans-serif" font-size="13">Private-machine GitOps. Not created yet. First product: DAPP.</text>
+
+  <!-- Placement and knowledge -->
+  <rect x="40" y="370" width="1400" height="196" rx="12" fill="#1b242c" stroke="#3d4d5c"/>
+  <text x="60" y="396" fill="#8fd3c8" font-family="ui-sans-serif, system-ui, sans-serif" font-size="12" font-weight="600">PLACEMENT AND KNOWLEDGE</text>
+
+  <rect x="60" y="416" width="180" height="54" rx="8" fill="#24323c" stroke="#d7a6ff"/>
+  <text x="150" y="449" fill="#f4f1ea" font-family="ui-sans-serif, system-ui, sans-serif" font-size="16" text-anchor="middle">Host</text>
+  <path d="M240 443 H360" fill="none" stroke="#f0c36a" stroke-width="1.8" marker-end="url(#arrowGold)"/>
+  <text x="300" y="434" fill="#f0c36a" font-family="ui-sans-serif, system-ui, sans-serif" font-size="12" text-anchor="middle">hosts</text>
+  <rect x="360" y="416" width="180" height="54" rx="8" fill="#24323c" stroke="#f0c36a"/>
+  <text x="450" y="449" fill="#f4f1ea" font-family="ui-sans-serif, system-ui, sans-serif" font-size="16" text-anchor="middle">Node</text>
+
+  <rect x="620" y="416" width="210" height="54" rx="8" fill="#24323c" stroke="#f0c36a" stroke-dasharray="5 4"/>
+  <text x="725" y="449" fill="#f4f1ea" font-family="ui-sans-serif, system-ui, sans-serif" font-size="16" text-anchor="middle">La Passione</text>
+  <path d="M830 443 H950" fill="none" stroke="#f0c36a" stroke-width="1.8" marker-end="url(#arrowGold)"/>
+  <text x="890" y="434" fill="#f0c36a" font-family="ui-sans-serif, system-ui, sans-serif" font-size="12" text-anchor="middle">runs</text>
+  <rect x="950" y="416" width="180" height="54" rx="8" fill="#24323c" stroke="#f0c36a"/>
+  <text x="1040" y="449" fill="#f4f1ea" font-family="ui-sans-serif, system-ui, sans-serif" font-size="16" text-anchor="middle">Agent</text>
+
+  <rect x="60" y="490" width="180" height="54" rx="8" fill="#24323c" stroke="#8fd3c8"/>
+  <text x="150" y="523" fill="#f4f1ea" font-family="ui-sans-serif, system-ui, sans-serif" font-size="16" text-anchor="middle">Utils</text>
+  <path d="M240 517 H360" fill="none" stroke="#8fd3c8" stroke-width="1.8" marker-end="url(#arrowTeal)"/>
+  <text x="300" y="508" fill="#8fd3c8" font-family="ui-sans-serif, system-ui, sans-serif" font-size="12" text-anchor="middle">documents</text>
+  <rect x="360" y="490" width="180" height="54" rx="8" fill="#24323c" stroke="#f0c36a"/>
+  <text x="450" y="523" fill="#f4f1ea" font-family="ui-sans-serif, system-ui, sans-serif" font-size="16" text-anchor="middle">Node</text>
+
+  <rect x="620" y="490" width="180" height="54" rx="8" fill="#24323c" stroke="#8fd3c8"/>
+  <text x="710" y="523" fill="#f4f1ea" font-family="ui-sans-serif, system-ui, sans-serif" font-size="16" text-anchor="middle">Utils</text>
+  <path d="M800 517 H950" fill="none" stroke="#8fd3c8" stroke-width="1.8" marker-end="url(#arrowTeal)"/>
+  <text x="875" y="508" fill="#8fd3c8" font-family="ui-sans-serif, system-ui, sans-serif" font-size="12" text-anchor="middle">documents</text>
+  <rect x="950" y="490" width="180" height="54" rx="8" fill="#24323c" stroke="#8eb6ff"/>
+  <text x="1040" y="523" fill="#f4f1ea" font-family="ui-sans-serif, system-ui, sans-serif" font-size="16" text-anchor="middle">Product</text>
+  <text x="1160" y="523" fill="#b7c0c8" font-family="ui-sans-serif, system-ui, sans-serif" font-size="13">Utils do not deploy.</text>
+
+  <!-- Publish and pin -->
+  <rect x="40" y="582" width="1400" height="250" rx="12" fill="#1b242c" stroke="#3d4d5c"/>
+  <text x="60" y="608" fill="#8eb6ff" font-family="ui-sans-serif, system-ui, sans-serif" font-size="12" font-weight="600">PUBLISH, STORE, AND PIN</text>
+
+  <rect x="60" y="628" width="180" height="54" rx="8" fill="#24323c" stroke="#f0c36a"/>
+  <text x="150" y="661" fill="#f4f1ea" font-family="ui-sans-serif, system-ui, sans-serif" font-size="16" text-anchor="middle">Controller</text>
+  <path d="M240 655 H360" fill="none" stroke="#f0c36a" stroke-width="1.8" marker-end="url(#arrowGold)"/>
+  <text x="300" y="646" fill="#f0c36a" font-family="ui-sans-serif, system-ui, sans-serif" font-size="12" text-anchor="middle">deploys</text>
+  <rect x="360" y="628" width="180" height="54" rx="8" fill="#24323c" stroke="#8eb6ff"/>
+  <text x="450" y="661" fill="#f4f1ea" font-family="ui-sans-serif, system-ui, sans-serif" font-size="16" text-anchor="middle">Product</text>
+  <path d="M540 655 H660" fill="none" stroke="#8eb6ff" stroke-width="1.8" marker-end="url(#arrowBlue)"/>
+  <text x="600" y="646" fill="#8eb6ff" font-family="ui-sans-serif, system-ui, sans-serif" font-size="12" text-anchor="middle">publishes</text>
+  <rect x="660" y="628" width="180" height="54" rx="8" fill="#24323c" stroke="#d7a6ff"/>
+  <text x="750" y="661" fill="#f4f1ea" font-family="ui-sans-serif, system-ui, sans-serif" font-size="16" text-anchor="middle">Image</text>
+  <path d="M840 655 H960" fill="none" stroke="#d7a6ff" stroke-width="1.8" marker-end="url(#arrowPurple)"/>
+  <text x="900" y="646" fill="#d7a6ff" font-family="ui-sans-serif, system-ui, sans-serif" font-size="12" text-anchor="middle">stored in</text>
+  <rect x="960" y="628" width="180" height="54" rx="8" fill="#24323c" stroke="#d7a6ff"/>
+  <text x="1050" y="661" fill="#f4f1ea" font-family="ui-sans-serif, system-ui, sans-serif" font-size="16" text-anchor="middle">GHCR</text>
+  <text x="1160" y="661" fill="#b7c0c8" font-family="ui-sans-serif, system-ui, sans-serif" font-size="13">Products do not deploy themselves.</text>
+
+  <rect x="60" y="702" width="180" height="54" rx="8" fill="#24323c" stroke="#f0c36a"/>
+  <text x="150" y="735" fill="#f4f1ea" font-family="ui-sans-serif, system-ui, sans-serif" font-size="16" text-anchor="middle">Controller</text>
+  <path d="M240 729 H360" fill="none" stroke="#f0c36a" stroke-width="1.8" marker-end="url(#arrowGold)"/>
+  <text x="300" y="720" fill="#f0c36a" font-family="ui-sans-serif, system-ui, sans-serif" font-size="12" text-anchor="middle">pins</text>
+  <rect x="360" y="702" width="180" height="54" rx="8" fill="#24323c" stroke="#d7a6ff"/>
+  <text x="450" y="735" fill="#f4f1ea" font-family="ui-sans-serif, system-ui, sans-serif" font-size="16" text-anchor="middle">Release</text>
+  <path d="M540 729 H660" fill="none" stroke="#d7a6ff" stroke-width="1.8" marker-end="url(#arrowPurple)"/>
+  <text x="600" y="720" fill="#d7a6ff" font-family="ui-sans-serif, system-ui, sans-serif" font-size="12" text-anchor="middle">identifies</text>
+  <rect x="660" y="702" width="180" height="54" rx="8" fill="#24323c" stroke="#d7a6ff"/>
+  <text x="750" y="735" fill="#f4f1ea" font-family="ui-sans-serif, system-ui, sans-serif" font-size="16" text-anchor="middle">Image</text>
+  <text x="860" y="726" fill="#b7c0c8" font-family="ui-sans-serif, system-ui, sans-serif" font-size="13">PR merge publishes :staging and :sha-*.</text>
+  <text x="860" y="746" fill="#b7c0c8" font-family="ui-sans-serif, system-ui, sans-serif" font-size="13">Manual release publishes :vX.Y.Z. Controllers pin :vX.Y.Z.</text>
+
+  <rect x="60" y="766" width="210" height="46" rx="8" fill="#24323c" stroke="#8eb6ff" stroke-dasharray="5 4"/>
+  <text x="165" y="795" fill="#f4f1ea" font-family="ui-sans-serif, system-ui, sans-serif" font-size="16" text-anchor="middle">DAPP</text>
+  <path d="M270 789 H390" fill="none" stroke="#8eb6ff" stroke-width="1.8" marker-end="url(#arrowBlue)"/>
+  <text x="330" y="780" fill="#8eb6ff" font-family="ui-sans-serif, system-ui, sans-serif" font-size="12" text-anchor="middle">is a</text>
+  <rect x="390" y="766" width="180" height="46" rx="8" fill="#24323c" stroke="#8eb6ff"/>
+  <text x="480" y="795" fill="#f4f1ea" font-family="ui-sans-serif, system-ui, sans-serif" font-size="16" text-anchor="middle">Product</text>
+  <text x="590" y="795" fill="#b7c0c8" font-family="ui-sans-serif, system-ui, sans-serif" font-size="13">Headless data plane. Den deploys DAPP by pulling GHCR.</text>
+
+  <!-- Consume -->
+  <rect x="40" y="848" width="1400" height="132" rx="12" fill="#1b242c" stroke="#3d4d5c"/>
+  <text x="60" y="874" fill="#8eb6ff" font-family="ui-sans-serif, system-ui, sans-serif" font-size="12" font-weight="600">CONSUME</text>
+
+  <rect x="60" y="894" width="180" height="54" rx="8" fill="#24323c" stroke="#8eb6ff"/>
+  <text x="150" y="927" fill="#f4f1ea" font-family="ui-sans-serif, system-ui, sans-serif" font-size="16" text-anchor="middle">Product</text>
+  <path d="M240 921 H360" fill="none" stroke="#8eb6ff" stroke-width="1.8" marker-end="url(#arrowBlue)"/>
+  <text x="300" y="912" fill="#8eb6ff" font-family="ui-sans-serif, system-ui, sans-serif" font-size="12" text-anchor="middle">exposes</text>
+  <rect x="360" y="894" width="180" height="54" rx="8" fill="#24323c" stroke="#8eb6ff"/>
+  <text x="450" y="927" fill="#f4f1ea" font-family="ui-sans-serif, system-ui, sans-serif" font-size="16" text-anchor="middle">API</text>
+
+  <rect x="620" y="894" width="180" height="54" rx="8" fill="#24323c" stroke="#f0c36a"/>
+  <text x="710" y="927" fill="#f4f1ea" font-family="ui-sans-serif, system-ui, sans-serif" font-size="16" text-anchor="middle">Agent</text>
+  <path d="M800 921 H950" fill="none" stroke="#f0c36a" stroke-width="1.8" marker-end="url(#arrowGold)"/>
+  <text x="875" y="912" fill="#f0c36a" font-family="ui-sans-serif, system-ui, sans-serif" font-size="12" text-anchor="middle">consumes</text>
+  <rect x="950" y="894" width="180" height="54" rx="8" fill="#24323c" stroke="#8eb6ff"/>
+  <text x="1040" y="927" fill="#f4f1ea" font-family="ui-sans-serif, system-ui, sans-serif" font-size="16" text-anchor="middle">API</text>
+  <text x="1150" y="918" fill="#b7c0c8" font-family="ui-sans-serif, system-ui, sans-serif" font-size="13">Primary consumers:</text>
+  <text x="1150" y="938" fill="#b7c0c8" font-family="ui-sans-serif, system-ui, sans-serif" font-size="13">Hermes, then Nexus/Den APIs.</text>
+
+  <text x="40" y="1014" fill="#b7c0c8" font-family="ui-sans-serif, system-ui, sans-serif" font-size="13">Ontology answers: what a Node, Product, Controller, Image, Release, Agent, API, GHCR, Host, and Utils are, and how they relate.</text>
+  <text x="40" y="1040" fill="#8a949c" font-family="ui-sans-serif, system-ui, sans-serif" font-size="12">Dashed boxes are instances. La Passione is a Node. Nexus and Den are Controllers. DAPP is a Product. Grouping lives in the taxonomy diagram.</text>
+  <text x="40" y="1066" fill="#8a949c" font-family="ui-sans-serif, system-ui, sans-serif" font-size="12">Source of truth for relationships: diagrams/ontology.mmd · Grouping: diagrams/taxonomy.svg · Runtime overview: diagrams/target-architecture.svg</text>
+  <text x="40" y="1092" fill="#8a949c" font-family="ui-sans-serif, system-ui, sans-serif" font-size="12">Review date: 2026-12-23</text>
+</svg>
