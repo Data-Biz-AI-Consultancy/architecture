@@ -1,21 +1,7 @@
 flowchart TB
-  org["Data Biz repos"]
-
-  subgraph nodes ["Private nodes"]
-    laPassione["la-passione"]
-    nexus["nexus"]
-    den["Den: planned"]
-  end
-
-  subgraph utils ["Utils"]
-    codice["codice"]
-    skills["skills: planned"]
-  end
-
-  subgraph products ["Products"]
+  subgraph satellites ["Satellite products: use, self-host, contribute"]
     dapp["DAPP"]
     cdb["cdb"]
-    cdbHub["cdb-hub"]
     inshort["InShort"]
     lmArtifacts["LM-Artifacts"]
     ravioli["ravioli"]
@@ -23,9 +9,21 @@ flowchart TB
     famigliaCore["famiglia-core"]
     leadEnricher["lead-enricher: archived"]
     cdbLineage["cdb-lineage-sync: archived"]
+    cdbHub["cdb-hub: private SaaS on cdb"]
   end
 
-  subgraph other ["Other"]
+  subgraph core ["Private nodes"]
+    direction LR
+    laPassione["la-passione"]
+    nexus["nexus"]
+    den["Den: planned"]
+  end
+
+  satellites -->|extend the private core| core
+
+  subgraph support ["Utils and other repos"]
+    codice["codice"]
+    skills["skills: planned"]
     databiz["databiz"]
     cdbHubDocs["cdb-hub-docs"]
     famigliaDemo["famiglia-demo"]
@@ -34,8 +32,3 @@ flowchart TB
     jagerDeployment["Jager-Deployment: archived"]
     cognee["cognee_customized"]
   end
-
-  org --> nodes
-  org --> utils
-  org --> products
-  org --> other
