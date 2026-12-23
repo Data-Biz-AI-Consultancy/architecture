@@ -4,6 +4,8 @@ Review date: **2026-12-23**. Scope: every repository owned by [Data-Biz-AI-Consu
 
 This page is a historical snapshot. At review time the operator monolith was named Nexus. The current name is **Regia**. See [ADR 0007](../adr/0007-regia-operator-monolith-name.md).
 
+At review time InShort built on its Hetzner box and did not publish GHCR. [ADR 0010](../adr/0010-inshort-publish-and-regia-host.md) now locks InShort as a publish-only MIT product, with Regia deploying the hosted instance onto the current Fedora Hetzner box and CAX11 retiring after cutover. Implementation is in progress. This page stays the 2026-12-23 review snapshot.
+
 At review time the org had **19** repositories: 11 public, 8 private. Three were archived: `Jager-Deployment`, `lead-enricher`, `cdb-lineage-sync`.
 
 ## What already works

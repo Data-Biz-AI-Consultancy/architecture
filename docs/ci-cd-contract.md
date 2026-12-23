@@ -2,7 +2,7 @@
 
 ## Product repos
 
-Use CDB and DAPP as the starting template, then remove deploy jobs from product repos.
+Use CDB and DAPP as the starting template, then remove deploy jobs from product repos. InShort is now locked onto this contract; implementation is in progress. See [ADR 0010](../adr/0010-inshort-publish-and-regia-host.md).
 
 ### CI
 
@@ -17,6 +17,11 @@ Workflow: `ci.yml`
 
 Staging images are for integration. Controllers do not treat `:staging` as production.
 
+InShort publishes two packages on that staging path:
+
+- `ghcr.io/data-biz-ai-consultancy/inshort` (API)
+- `ghcr.io/data-biz-ai-consultancy/inshort-web` (UI)
+
 ### Release
 
 Workflow: `release.yml`
@@ -29,6 +34,8 @@ Workflow: `release.yml`
   - `:production`
   - `:latest`
 - Product repos stop after publishing. They do not SSH, rsync, or `compose up` on a host.
+
+InShort follows the same release tags on both packages. The product repo does not SSH, rsync, or compose-up the hosted instance.
 
 ### Runtime artifacts
 
@@ -47,10 +54,11 @@ The API image alone is not the stack. DAPP, for example, also needs SeaweedFS or
 - Floating `:production` is an alias, not a deploy pin
 - Build multi-arch when a Den machine may be Apple Silicon
 - DAPP production is currently `linux/amd64` only
+- InShort images build `linux/amd64` for the Fedora host plus `linux/arm64` for OSS ARM self-host
 
 ### License
 
-Add a LICENSE before any visibility change. Default OSS license is still TBD.
+Add a LICENSE before any visibility change. Default OSS license is still TBD ([OD-3](open-decisions.md)). InShort OSS license is MIT. See [ADR 0010](../adr/0010-inshort-publish-and-regia-host.md). The InShort GitHub visibility flip is a later operator step.
 
 ## Utils repos
 
@@ -81,6 +89,7 @@ Both controllers:
 - Remove CDB leftovers from Caddy and docs
 - Consume satellite products over HTTP or GHCR; do not absorb those repos
 - Deploy the personal AI Biz instance from a pinned `:vX.Y.Z` image onto the Hetzner machine
+- Deploy the hosted InShort instance from pinned `:vX.Y.Z` images onto the current Fedora x64 box. InShort Caddy cannot bind 80/443 there. Regia Caddy fronts `inshort.databizaitech.com`. The CAX11 ARM64 box is retired after cutover. Until that cutover, production still runs on CAX11. Runtime `jager_*` names and hostname `nexus.databizaitech.com` stay until the later production cutover.
 
 ### Den
 
