@@ -1,0 +1,46 @@
+flowchart TB
+  subgraph utils ["Utils repos"]
+    architecture["architecture"]
+    skills["skills"]
+  end
+
+  subgraph nodes ["Private nodes"]
+    laPassione["La Passione"]
+    nexus["Nexus"]
+    den["Den"]
+  end
+
+  subgraph products ["Product repos"]
+    dapp["DAPP"]
+    cdb["cdb"]
+    inshort["InShort"]
+    otherProducts["Other products"]
+  end
+
+  subgraph ghcr ["GHCR"]
+    staging["staging / sha"]
+    production["vX.Y.Z / production"]
+  end
+
+  architecture -.->|conventions| nodes
+  architecture -.->|conventions| products
+  skills -.->|shared agent skills| laPassione
+  skills -.->|shared agent skills| products
+
+  dapp -->|PR merge| staging
+  cdb -->|PR merge| staging
+  inshort -->|PR merge| staging
+  otherProducts -->|PR merge| staging
+
+  dapp -->|manual semantic release| production
+  cdb -->|manual semantic release| production
+  inshort -->|manual semantic release| production
+  otherProducts -->|manual semantic release| production
+
+  nexus -->|pull pinned prod images| production
+  den -->|pull pinned prod images| production
+  laPassione -->|Hermes runtime| production
+
+  laPassione -->|HTTP API| dapp
+  nexus -->|HTTP API| dapp
+  den -->|HTTP API| dapp
