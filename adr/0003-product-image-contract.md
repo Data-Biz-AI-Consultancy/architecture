@@ -17,7 +17,7 @@ Product repos:
 
 Controllers:
 
-- Nexus and Den pull production images
+- Regia and Den pull production images
 - Production deploys pin `:vX.Y.Z`
 - `:production` remains a floating alias only
 

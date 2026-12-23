@@ -5,7 +5,7 @@
 
 ## Context
 
-Org-wide decisions were previously scattered across chat, node READMEs, and stale skills. Den and Nexus should not become the documentation store for the whole organisation.
+Org-wide decisions were previously scattered across chat, node READMEs, and stale skills. Den and Regia should not become the documentation store for the whole organisation.
 
 ## Decision
 

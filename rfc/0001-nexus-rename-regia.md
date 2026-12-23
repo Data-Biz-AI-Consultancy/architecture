@@ -1,6 +1,6 @@
 # RFC 0001: Name the operator monolith Regia
 
-- Status: Proposed
+- Status: Accepted
 - Date: 2026-12-23
 - Related: [OD-2](../docs/open-decisions.md), [ADR 0004](../adr/0004-oss-and-rename-deferred.md), [ADR 0006](../adr/0006-nexus-operator-monolith.md)
 
@@ -62,4 +62,4 @@ Until that cutover, docs may mention Nexus and Jager as continuity names.
 
 ## Acceptance
 
-This RFC is accepted when a pull request records it, then updates ADR 0004, ADR 0006, OD-2, and the affected codice docs. The GitHub rename happens after those ADR updates land.
+Accepted on 2026-12-23. See [ADR 0007](../adr/0007-regia-operator-monolith-name.md). The GitHub rename happens after those ADR updates land.

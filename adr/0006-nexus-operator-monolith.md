@@ -1,15 +1,16 @@
-# ADR 0006: Nexus is the private operator monolith
+# ADR 0006: Regia is the private operator monolith
 
 - Status: Accepted
 - Date: 2026-12-23
+- Amended: 2026-12-23 by [ADR 0007](0007-regia-operator-monolith-name.md)
 
 ## Context
 
-Nexus, formerly Jager, already holds n8n workflows, including CGE content generation for LinkedIn and Substack. The earlier controller model treated Nexus as GitOps only. CGE is middleware between Hermes and Buffer. Putting every product inside Nexus would collapse the satellite model.
+The operator monolith, formerly Jager and then Nexus, already holds n8n workflows, including CGE content generation for LinkedIn and Substack. The earlier controller model treated this node as GitOps only. CGE is middleware between Hermes and Buffer. Putting every product inside the monolith would collapse the satellite model.
 
 ## Decision
 
-- `nexus` is the private operator monolith. The name is temporary. `Command Center` is only a placeholder. The real name needs a separate discussion.
+- **Regia** is the private operator monolith. Formerly Nexus and Jager. See [ADR 0007](0007-regia-operator-monolith-name.md).
 - The monolith owns the private operator stack: Hermes-facing ops, CGE, n8n, and Hetzner deploy of that stack.
 - CGE lives inside the monolith as an extension. It is not a satellite product repo unless a later decision makes CGE self-hostable for others.
 - Satellite products stay separate repos. People can use them, self-host them, and contribute to them.
@@ -18,6 +19,6 @@ Nexus, formerly Jager, already holds n8n workflows, including CGE content genera
 
 ## Consequences
 
-- Extracting CGE from the current Nexus n8n workflows means moving it into a first-class extension of the monolith, not into a new product repo.
-- Docs may say `nexus` or a temporary label. They must not treat `Command Center` as the chosen name.
+- Extracting CGE from the current n8n workflows means moving it into a first-class extension of the monolith, not into a new product repo.
+- Docs may mention Nexus or Jager as continuity names until the runtime cutover.
 - ADR 0001 still holds: nodes, products, and utils remain separate classes.

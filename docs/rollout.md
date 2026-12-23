@@ -7,7 +7,7 @@ This is the migration order agreed on 2026-12-23. Later phases start only after 
 Status: **done in this repo**
 
 - Utils repo `codice` exists and is public. It was created as `architecture`, then renamed.
-- Record the three-node model, product vs utils split, image tag policy, DAPP/Den split, Nexus as the private operator monolith with CGE inside it, Nexus rename deferred, OSS deferred
+- Record the three-node model, product vs utils split, image tag policy, DAPP/Den split, Regia as the private operator monolith with CGE inside it, OSS deferred
 
 ## Phase 1 — make DAPP a publish-only product
 
@@ -27,17 +27,17 @@ Success criterion: DAPP can publish `:staging` and `:vX.Y.Z` without owning a se
 
 Success criterion: Den can redeploy current DAPP without the DAPP repo owning deploy.
 
-## Phase 3 — refactor Nexus into the private operator monolith
+## Phase 3 — refactor Regia into the private operator monolith
 
-- Keep Nexus as the private operator monolith and Hetzner deploy owner
-- Keep CGE inside Nexus as an extension between Hermes and Buffer
-- Stop absorbing satellite products into Nexus
+- Keep Regia as the private operator monolith and Hetzner deploy owner
+- Keep CGE inside Regia as an extension between Hermes and Buffer
+- Stop absorbing satellite products into Regia
 - Update n8n callers to current DAPP routes (`POST /run/ingest`, `POST /run/transform`, lake memory APIs)
 - Point hosted n8n at the DAPP URL that actually exists after the host split
-- Leave the Nexus rename and `jager_*` runtime names until a dedicated naming discussion
+- Rename the GitHub repository from `nexus` to `regia`. Leave `jager_*` runtime names and hostname `nexus.databizaitech.com` until the production cutover
 - Remove stale DAPP/CDB deploy docs and the CDB dispatch to `Jager-Deployment`
 
-Success criterion: Nexus owns the operator stack, CGE is an internal extension, satellite products stay separate, and n8n talks to the current DAPP API.
+Success criterion: Regia owns the operator stack, CGE is an internal extension, satellite products stay separate, and n8n talks to the current DAPP API.
 
 ## Phase 4 — tighten La Passione
 
@@ -51,7 +51,7 @@ Success criterion: a rebuilt Hermes host can recover agent durable data from DAP
 ## Phase 5 — standardize remaining product repos
 
 - Add the shared CI/release contract to InShort and LM-Artifacts first
-- Move InShort off host builds onto GHCR pulls via Nexus or Den
+- Move InShort off host builds onto GHCR pulls via Regia or Den
 - Later: ravioli, MeetingMinds, LICENSE pass, GHCR namespace move into the org
 - OSS visibility changes only after the later cleanup decision
 

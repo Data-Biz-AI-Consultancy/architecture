@@ -18,5 +18,5 @@ DAPP is the closest current system to the intended private-machine deploy setup.
 ## Consequences
 
 - DAPP no longer deploys itself.
-- Nexus stops owning DAPP deploy.
+- Regia stops owning DAPP deploy.
 - A lake-first DAPP production release is required before Den treats GHCR production as source of truth.

@@ -2,6 +2,8 @@
 
 Review date: **2026-12-23**. Scope: every repository owned by [Data-Biz-AI-Consultancy](https://github.com/orgs/Data-Biz-AI-Consultancy/repositories).
 
+This page is a historical snapshot. At review time the operator monolith was named Nexus. The current name is **Regia**. See [ADR 0007](../adr/0007-regia-operator-monolith-name.md).
+
 At review time the org had **19** repositories: 11 public, 8 private. Three were archived: `Jager-Deployment`, `lead-enricher`, `cdb-lineage-sync`.
 
 ## What already works

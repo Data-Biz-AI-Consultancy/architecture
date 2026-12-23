@@ -11,7 +11,7 @@ Data Biz repositories currently mix product code, deploy controllers, demos, doc
 
 Classify org repos into three primary classes:
 
-1. **Private nodes** decide where workloads run: La Passione, Nexus, Den.
+1. **Private nodes** decide where workloads run: La Passione, Regia, Den.
 2. **Product repos** build runnable services and publish images.
 3. **Utils repos** store shared architecture and, later, shared skills.
 
