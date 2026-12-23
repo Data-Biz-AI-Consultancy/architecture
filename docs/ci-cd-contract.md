@@ -80,6 +80,7 @@ Both controllers:
 - Stop deploying DAPP from a stale checkout path
 - Remove CDB leftovers from Caddy and docs
 - Consume satellite products over HTTP or GHCR; do not absorb those repos
+- Deploy the personal AI Biz instance from a pinned `:vX.Y.Z` image onto the Hetzner machine
 
 ### Den
 

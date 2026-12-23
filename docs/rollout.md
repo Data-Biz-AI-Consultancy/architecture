@@ -65,3 +65,13 @@ Success criterion: active products publish staging and production images; contro
 - Optionally publish selected runtime skill packages into DAPP later
 
 Success criterion: shared operator skills have one home, and product runbooks still version with product code.
+
+## Later — AI Biz workspace product
+
+This work sits outside Phases 1 through 6. Start it after [OD-9](open-decisions.md) chooses the GitHub slug.
+
+- Create the public AI Biz product repository
+- Follow the product CI/CD contract from day one
+- Regia deploys the personal instance on Hetzner from a pinned `:vX.Y.Z` image
+
+Success criterion: AI Biz publishes staging and production images, and Regia can pin and deploy a release.

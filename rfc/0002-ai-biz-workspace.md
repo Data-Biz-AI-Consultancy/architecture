@@ -1,8 +1,9 @@
 # RFC 0002: Propose the AI-first workspace product AI Biz
 
-- Status: Proposed
+- Status: Accepted
 - Date: 2026-12-23
-- Related: [ADR 0001](../adr/0001-repo-classes.md), [ADR 0002](../adr/0002-dapp-den-split.md), [ADR 0003](../adr/0003-product-image-contract.md), [ADR 0004](../adr/0004-oss-and-rename-deferred.md), [ADR 0005](../adr/0005-codice-repo.md), [ADR 0006](../adr/0006-nexus-operator-monolith.md), [OD-3](../docs/open-decisions.md), [OD-4](../docs/open-decisions.md), [OD-8](../docs/open-decisions.md)
+- Accepted: 2026-12-24
+- Related: [ADR 0001](../adr/0001-repo-classes.md), [ADR 0002](../adr/0002-dapp-den-split.md), [ADR 0003](../adr/0003-product-image-contract.md), [ADR 0004](../adr/0004-oss-and-rename-deferred.md), [ADR 0005](../adr/0005-codice-repo.md), [ADR 0006](../adr/0006-nexus-operator-monolith.md), [ADR 0008](../adr/0008-ai-biz-workspace-product.md), [OD-3](../docs/open-decisions.md), [OD-4](../docs/open-decisions.md), [OD-8](../docs/open-decisions.md), [OD-9](../docs/open-decisions.md), [OD-10](../docs/open-decisions.md)
 
 ## Summary
 
@@ -189,8 +190,12 @@ The personal deploy lives on Regia. Other people can self-host the same publishe
 
 ## Open questions
 
-- Final product name and GitHub slug
+- Final product name and GitHub slug ([OD-9](../docs/open-decisions.md))
 - OSS license ([OD-3](../docs/open-decisions.md))
-- Proton Bridge placement for the Hetzner instance
+- Proton Bridge placement for the Hetzner instance ([OD-10](../docs/open-decisions.md))
 - Whether CGE later becomes self-hostable
 - Adapter inventory for Mail, Calendar, CRM, Marketing, and later blocks
+
+## Acceptance
+
+Accepted on 2026-12-24. See [ADR 0008](../adr/0008-ai-biz-workspace-product.md). The GitHub repository is created after [OD-9](../docs/open-decisions.md) chooses the slug.
