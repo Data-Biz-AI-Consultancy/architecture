@@ -10,7 +10,7 @@ The three private nodes sit at the center. Product repos are satellites: people 
 flowchart TB
   subgraph satellites ["Satellite products: use, self-host, contribute"]
     dapp["DAPP"]
-    aiBiz["AI Biz: planned"]
+    aiBiz["ai-biz"]
     cdb["cdb"]
     inshort["InShort"]
     lmArtifacts["LM-Artifacts"]
@@ -76,7 +76,7 @@ flowchart TB
 
   subgraph products ["Product repos"]
     dapp["DAPP"]
-    aiBiz["AI Biz: planned"]
+    aiBiz["ai-biz"]
     cdb["cdb"]
     inshort["InShort"]
     otherProducts["Other products"]
@@ -213,7 +213,7 @@ Default for every runnable product that is not one of the three nodes:
 
 DAPP is the first product to follow this split: public image publisher, no self-hosted deploy.
 
-AI Biz is the planned AI-first workspace Product. See [ADR 0008](../adr/0008-ai-biz-workspace-product.md). It owns Mail, Calendar, CRM, and Marketing abstractions, with adapters behind them. CRM talks to CDB. Marketing talks to CGE. Data talks to DAPP. The personal instance is deployed by Regia onto Hetzner from a pinned `:vX.Y.Z` image. The GitHub repository is created after [OD-9](open-decisions.md).
+AI Biz is the AI-first workspace Product. See [ADR 0008](../adr/0008-ai-biz-workspace-product.md) and [ADR 0009](../adr/0009-ai-biz-github-slug.md). Repo: [ai-biz](https://github.com/Data-Biz-AI-Consultancy/ai-biz). It owns Mail, Calendar, CRM, and Marketing abstractions, with adapters behind them. CRM talks to CDB. Marketing talks to CGE. Data talks to DAPP. The personal instance is deployed by Regia onto Hetzner from a pinned `:vX.Y.Z` image. The repository stays private until a LICENSE is added.
 
 Primary consumers, in order:
 

@@ -3,15 +3,15 @@
 - Status: Accepted
 - Date: 2026-12-23
 - Accepted: 2026-12-24
-- Related: [ADR 0001](../adr/0001-repo-classes.md), [ADR 0002](../adr/0002-dapp-den-split.md), [ADR 0003](../adr/0003-product-image-contract.md), [ADR 0004](../adr/0004-oss-and-rename-deferred.md), [ADR 0005](../adr/0005-codice-repo.md), [ADR 0006](../adr/0006-nexus-operator-monolith.md), [ADR 0008](../adr/0008-ai-biz-workspace-product.md), [OD-3](../docs/open-decisions.md), [OD-4](../docs/open-decisions.md), [OD-8](../docs/open-decisions.md), [OD-9](../docs/open-decisions.md), [OD-10](../docs/open-decisions.md)
+- Related: [ADR 0001](../adr/0001-repo-classes.md), [ADR 0002](../adr/0002-dapp-den-split.md), [ADR 0003](../adr/0003-product-image-contract.md), [ADR 0004](../adr/0004-oss-and-rename-deferred.md), [ADR 0005](../adr/0005-codice-repo.md), [ADR 0006](../adr/0006-nexus-operator-monolith.md), [ADR 0008](../adr/0008-ai-biz-workspace-product.md), [ADR 0009](../adr/0009-ai-biz-github-slug.md), [OD-3](../docs/open-decisions.md), [OD-4](../docs/open-decisions.md), [OD-8](../docs/open-decisions.md), [OD-10](../docs/open-decisions.md)
 
 ## Summary
 
-Propose a new open-source, AI-first workspace Product with the working name **AI Biz**. The product is inspired by [Macro](https://github.com/macro-inc/macro) and is a greenfield build. Native MCP and HTTP/OpenAPI are required surfaces. Personal deploy is centralized on Regia on Hetzner. Source lives in a new product repository. Creating that repository is a later step.
+Propose a new open-source, AI-first workspace Product with the working name **AI Biz**. The product is inspired by [Macro](https://github.com/macro-inc/macro) and is a greenfield build. Native MCP and HTTP/OpenAPI are required surfaces. Personal deploy is centralized on Regia on Hetzner. Source lives in a new product repository.
 
 The core product thesis is domain abstraction. AI Biz owns Mail, Calendar, CRM, and Marketing in v1, and later Tasks, Docs, Messages, Finance, and HR. Adapters sit behind those abstractions. The product surface, MCP, and HTTP/OpenAPI talk to the abstraction. Named vendors are adapters.
 
-The working name is open for discussion. Alternatives already on the table are **Officina**, **Studiolo**, and **Data Biz Workspace**. The final GitHub slug stays open.
+The product name is **AI Biz**. The GitHub slug is `ai-biz`. See [ADR 0009](../adr/0009-ai-biz-github-slug.md).
 
 ## Context
 
@@ -153,7 +153,7 @@ The same abstraction pattern applies.
 
 ## Repo and deploy
 
-Create a new OSS product repository under `Data-Biz-AI-Consultancy` after this RFC is accepted.
+The product repository is [Data-Biz-AI-Consultancy/ai-biz](https://github.com/Data-Biz-AI-Consultancy/ai-biz). It stays private until a LICENSE is added.
 
 Follow the [CI/CD contract](../docs/ci-cd-contract.md):
 
@@ -190,7 +190,6 @@ The personal deploy lives on Regia. Other people can self-host the same publishe
 
 ## Open questions
 
-- Final product name and GitHub slug ([OD-9](../docs/open-decisions.md))
 - OSS license ([OD-3](../docs/open-decisions.md))
 - Proton Bridge placement for the Hetzner instance ([OD-10](../docs/open-decisions.md))
 - Whether CGE later becomes self-hostable
@@ -198,4 +197,4 @@ The personal deploy lives on Regia. Other people can self-host the same publishe
 
 ## Acceptance
 
-Accepted on 2026-12-24. See [ADR 0008](../adr/0008-ai-biz-workspace-product.md). The GitHub repository is created after [OD-9](../docs/open-decisions.md) chooses the slug.
+Accepted on 2026-12-24. See [ADR 0008](../adr/0008-ai-biz-workspace-product.md). The GitHub slug `ai-biz` is recorded in [ADR 0009](../adr/0009-ai-biz-github-slug.md).

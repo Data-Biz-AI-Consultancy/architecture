@@ -68,10 +68,10 @@ Success criterion: shared operator skills have one home, and product runbooks st
 
 ## Later — AI Biz workspace product
 
-This work sits outside Phases 1 through 6. Start it after [OD-9](open-decisions.md) chooses the GitHub slug.
+This work sits outside Phases 1 through 6. The repository [ai-biz](https://github.com/Data-Biz-AI-Consultancy/ai-biz) exists and stays private until a LICENSE is added.
 
-- Create the public AI Biz product repository
 - Follow the product CI/CD contract from day one
+- Make the repository public after [OD-3](open-decisions.md) chooses the license
 - Regia deploys the personal instance on Hetzner from a pinned `:vX.Y.Z` image
 
 Success criterion: AI Biz publishes staging and production images, and Regia can pin and deploy a release.

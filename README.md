@@ -31,7 +31,7 @@ The three private nodes sit at the center. Product repos are satellites: people 
 flowchart TB
   subgraph satellites ["Satellite products: use, self-host, contribute"]
     dapp["DAPP"]
-    aiBiz["AI Biz: planned"]
+    aiBiz["ai-biz"]
     cdb["cdb"]
     inshort["InShort"]
     lmArtifacts["LM-Artifacts"]
@@ -102,7 +102,7 @@ Read both in [`docs/taxonomy-and-ontology.md`](docs/taxonomy-and-ontology.md).
 
 - **Private nodes:** `la-passione`, `regia`, `Den` (to be created)
 - **Utils:** this repo, later `skills`
-- **Products:** DAPP first, then CDB, InShort, LM-Artifacts, planned AI Biz, and the rest of the runnable services
+- **Products:** DAPP first, then CDB, InShort, LM-Artifacts, AI Biz, and the rest of the runnable services
 
 Utils repos stay out of the product GHCR staging/release contract unless a later util becomes a real runtime tool.
 

@@ -12,3 +12,4 @@ Locked decisions live here. Open questions live in [docs/open-decisions.md](../d
 | [0006](0006-nexus-operator-monolith.md) | Regia is the private operator monolith | Accepted |
 | [0007](0007-regia-operator-monolith-name.md) | The operator monolith is named Regia | Accepted |
 | [0008](0008-ai-biz-workspace-product.md) | AI Biz is an AI-first workspace product | Accepted |
+| [0009](0009-ai-biz-github-slug.md) | The AI Biz GitHub slug is ai-biz | Accepted |

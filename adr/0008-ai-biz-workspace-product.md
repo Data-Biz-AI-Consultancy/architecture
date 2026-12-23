@@ -2,7 +2,8 @@
 
 - Status: Accepted
 - Date: 2026-12-24
-- Related: [RFC 0002](../rfc/0002-ai-biz-workspace.md), [ADR 0001](0001-repo-classes.md), [ADR 0003](0003-product-image-contract.md), [ADR 0006](0006-nexus-operator-monolith.md), [OD-3](../docs/open-decisions.md), [OD-9](../docs/open-decisions.md), [OD-10](../docs/open-decisions.md)
+- Amended: 2026-12-24 by [ADR 0009](0009-ai-biz-github-slug.md)
+- Related: [RFC 0002](../rfc/0002-ai-biz-workspace.md), [ADR 0001](0001-repo-classes.md), [ADR 0003](0003-product-image-contract.md), [ADR 0006](0006-nexus-operator-monolith.md), [ADR 0009](0009-ai-biz-github-slug.md), [OD-3](../docs/open-decisions.md), [OD-10](../docs/open-decisions.md)
 
 ## Context
 
@@ -10,9 +11,9 @@
 
 ## Decision
 
-- The working product name is **AI Biz**. The final GitHub slug stays [OD-9](../docs/open-decisions.md).
+- The product name is **AI Biz**. The GitHub slug is `ai-biz`. See [ADR 0009](0009-ai-biz-github-slug.md).
 - AI Biz is a **Product** under [ADR 0001](0001-repo-classes.md). La Passione, Regia, and Den remain the three private nodes.
-- Source lives in a new public product repository, created later. The README must declare the Product class and link to codice.
+- Source lives in [Data-Biz-AI-Consultancy/ai-biz](https://github.com/Data-Biz-AI-Consultancy/ai-biz). The README must declare the Product class and link to codice. The repository stays private until a LICENSE is added.
 - The build is greenfield. AI Biz owns domain abstractions: Mail, Calendar, CRM, and Marketing in v1, and later Tasks, Docs, Messages, Finance, and HR. Adapters sit behind those abstractions. The product surface, MCP, and HTTP/OpenAPI talk to the abstraction.
 - Every block exposes HTTP/OpenAPI and MCP. A UI is optional. Primary consumers are Hermes, coding agents, and Regia.
 - Product principles: AI-first, open-source native, and open standards first. Prefer IMAP, SMTP, CalDAV, iCalendar, OpenAPI, and MCP. Treat vendor APIs as adapters.
@@ -24,7 +25,7 @@
 
 ## Consequences
 
-- Living codice docs list AI Biz as a planned Product. The GitHub repository is created after the slug is chosen.
+- Living codice docs list `ai-biz` as the AI Biz Product repository.
 - CDB, DAPP, and CGE stay in their current classes. Regia consumes AI Biz over HTTP or by pulling GHCR images.
 - Later CGE self-hosting would reopen OD-8 and amend ADR 0006.
 - Adapter inventory, NoCFO field mapping, and HR design stay later product work.
