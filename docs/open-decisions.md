@@ -5,7 +5,7 @@ These items were left TBD on 2026-12-23. Do not treat a guess in another repo as
 | ID | Decision | Options / notes |
 |---|---|---|
 | OD-1 | Den repo name | `Den` or `The-Den` |
-| OD-2 | Nexus rename target | Keep `nexus`, or rename later to `Core` / another name |
+| OD-2 | Nexus rename target | Temporary name only. `Command Center` is a placeholder. The real name needs a separate discussion. |
 | OD-3 | Default OSS license | TBD before visibility changes |
 | OD-4 | Hosted DAPP placement | Hetzner also runs DAPP, or DAPP lives only on Den |
 | OD-5 | `skills` visibility | Private at first, or public for non-secret operator skills |
@@ -16,5 +16,6 @@ These items were left TBD on 2026-12-23. Do not treat a guess in another repo as
 | ID | Decision | Resolution |
 |---|---|---|
 | OD-7 | `codice` visibility | Closed: `codice` is public. It documents hosts, runners, and deploy ownership by design. See [ADR 0005](../adr/0005-codice-repo.md). |
+| OD-8 | CGE placement | Closed: CGE lives inside the Nexus operator monolith as an extension between Hermes and Buffer. See [ADR 0006](../adr/0006-nexus-operator-monolith.md). |
 
 When an open decision is closed, add an ADR and update this table.

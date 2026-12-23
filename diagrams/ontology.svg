@@ -41,7 +41,7 @@
   <text x="630" y="236" fill="#f0c36a" font-family="ui-sans-serif, system-ui, sans-serif" font-size="12" text-anchor="middle">is a</text>
   <rect x="690" y="218" width="180" height="54" rx="8" fill="#24323c" stroke="#f0c36a"/>
   <text x="780" y="251" fill="#f4f1ea" font-family="ui-sans-serif, system-ui, sans-serif" font-size="16" text-anchor="middle">Node</text>
-  <text x="890" y="251" fill="#b7c0c8" font-family="ui-sans-serif, system-ui, sans-serif" font-size="13">Hetzner GitOps. Rename deferred.</text>
+  <text x="890" y="251" fill="#b7c0c8" font-family="ui-sans-serif, system-ui, sans-serif" font-size="13">Operator monolith. Temporary name. Owns CGE.</text>
 
   <rect x="60" y="286" width="210" height="54" rx="8" fill="#24323c" stroke="#f0c36a" stroke-dasharray="5 4"/>
   <text x="165" y="319" fill="#f4f1ea" font-family="ui-sans-serif, system-ui, sans-serif" font-size="16" text-anchor="middle">Den</text>

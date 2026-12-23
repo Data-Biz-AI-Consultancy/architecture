@@ -21,7 +21,7 @@ An RFC is a proposal. An ADR is a ruling. If a later change contradicts a locked
 
 ## Target model in one paragraph
 
-Three **private nodes** decide where things run, each on its **host** class: **La Passione** on the private Hermes host, **Nexus** on Hetzner machine(s) (target: a bigger Hetzner machine), and **Den** on the owner's private machine(s). **Product** repos build headless-first services and publish versioned images to GHCR. **Utils** repos hold shared knowledge and, later, shared agent skills. Product repos do not deploy themselves. Nodes deploy products onto those hosts; Nexus and Den pull pinned production images. DAPP host placement stays controller-chosen until OD-4 is decided.
+Three **private nodes** decide where things run, each on its **host** class: **La Passione** on the private Hermes host, **Nexus** on Hetzner machine(s) (target: a bigger Hetzner machine), and **Den** on the owner's private machine(s). Nexus is the private operator monolith: CGE and n8n live there as extensions. The Nexus name is temporary. **Product** repos build headless-first services and publish versioned images to GHCR. **Utils** repos hold shared knowledge and, later, shared agent skills. Product repos do not deploy themselves. Nodes deploy products onto those hosts; Nexus and Den pull pinned production images. DAPP host placement stays controller-chosen until OD-4 is decided.
 
 ## Repo alignment
 
@@ -49,7 +49,13 @@ flowchart TB
     den["Den: planned"]
   end
 
+  subgraph nexusExt ["nexus extensions"]
+    cge["CGE"]
+    n8n["n8n / operator workflows"]
+  end
+
   satellites -->|extend the private core| core
+  nexus --> nexusExt
 
   subgraph support ["Utils and other repos"]
     codice["codice"]
@@ -109,6 +115,6 @@ Pushes and pull requests run a Markdown lint check. Pull requests can merge only
 
 ## Status
 
-Phase 0 of the rollout: decisions are recorded. Implementation of Den, the DAPP publish-only split, and the Nexus controller refactor has not started.
+Phase 0 of the rollout: decisions are recorded. Implementation of Den, the DAPP publish-only split, and the Nexus operator-monolith refactor has not started.
 
 Review date: **2026-12-23**.

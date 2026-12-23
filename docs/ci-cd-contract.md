@@ -75,10 +75,11 @@ Both controllers:
 
 ### Nexus
 
-- Hetzner-hosted shared services only
-- Stop deploying DAPP
+- Private operator monolith and Hetzner deploy owner
+- Own CGE, n8n, and other operator extensions
+- Stop deploying DAPP from a stale checkout path
 - Remove CDB leftovers from Caddy and docs
-- Keep n8n until a later product split
+- Consume satellite products over HTTP or GHCR; do not absorb those repos
 
 ### Den
 
