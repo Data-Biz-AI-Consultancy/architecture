@@ -21,3 +21,4 @@ Accepted decisions move to [`adr/`](../adr/). [ADR 0006](../adr/0006-nexus-opera
 | RFC | Title | Status |
 |---|---|---|
 | [0001](0001-nexus-rename-regia.md) | Name the operator monolith Regia | Accepted |
+| [0002](0002-ai-biz-workspace.md) | Propose the AI-first workspace product AI Biz | Proposed |
