@@ -3,7 +3,7 @@
 - Status: Accepted
 - Date: 2026-12-23
 - Amended: 2026-12-24
-- Related: [RFC 0001](../rfc/0001-nexus-rename-regia.md), [OD-2](../docs/open-decisions.md)
+- Related: [RFC 0001](../rfc/0001-nexus-rename-regia.md), [ADR 0006](0006-nexus-operator-monolith.md), [ADR 0011](0011-cge-to-ai-biz-marketing.md), [OD-2](../docs/open-decisions.md)
 
 ## Context
 
@@ -22,4 +22,4 @@
 
 - Living codice docs use **Regia** as the current node name.
 - Docs may still mention Nexus and Jager as continuity names until the runtime cutover.
-- ADR 0006 remains the monolith and CGE decision. This ADR records the name.
+- ADR 0006 remains the monolith decision. This ADR records the name. CGE placement is [ADR 0011](0011-cge-to-ai-biz-marketing.md).

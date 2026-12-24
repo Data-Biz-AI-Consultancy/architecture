@@ -21,7 +21,11 @@ An RFC is a proposal. An ADR is a ruling. If a later change contradicts a locked
 
 ## Target model in one paragraph
 
-Three **private nodes** decide where things run, each on its **host** class: **La Passione** on the private Hermes host, **Regia** on Hetzner machine(s) (target: a bigger Hetzner machine), and **Den** on the owner's private machine(s). Regia is the private operator monolith: CGE and n8n live there as extensions. **Product** repos build headless-first services and publish versioned images to GHCR. **Utils** repos hold shared knowledge and, later, shared agent skills. Product repos do not deploy themselves. Nodes deploy products onto those hosts; Regia and Den pull pinned production images. DAPP host placement stays controller-chosen until OD-4 is decided.
+Three **private nodes** decide where things run, each on its **host** class: **La Passione** on the private Hermes host, **Regia** on Hetzner machine(s) (target: a bigger Hetzner machine), and **Den** on the owner's private machine(s). Regia is the private operator monolith: n8n lives there as an operator extension. CGE lives in AI Biz Marketing; Buffer stays a channel adapter behind CGE. See [ADR 0011](adr/0011-cge-to-ai-biz-marketing.md). **Product** repos build headless-first services and publish versioned images to GHCR. **Utils** repos hold shared knowledge and, later, shared agent skills. Product repos do not deploy themselves. Nodes deploy products onto those hosts; Regia and Den pull pinned production images. DAPP host placement stays controller-chosen until OD-4 is decided.
+
+## Source-tree rule
+
+Whatever stays in Regia is private and proprietary to Data Biz. Whatever others can reuse moves to AI Biz for public use. AI Biz stays private until [OD-3](docs/open-decisions.md) chooses a LICENSE; the visibility flip is a later operator step. Satellite products keep their own reusable code: CDB specs go to `cdb`, the data plane stays in DAPP, and the newsletter stays in InShort. AI Biz is the home for reusable workspace-product material, not a dump of every other product.
 
 ## Repo alignment
 
@@ -50,12 +54,16 @@ flowchart TB
     den["Den: planned"]
   end
 
-  subgraph regiaExt ["Regia extensions"]
+  subgraph aiBizMkt ["AI Biz Marketing"]
     cge["CGE"]
+  end
+
+  subgraph regiaExt ["Regia extensions"]
     n8n["n8n / operator workflows"]
   end
 
   satellites -->|extend the private core| core
+  aiBiz --> aiBizMkt
   regia --> regiaExt
 
   subgraph support ["Utils and other repos"]

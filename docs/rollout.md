@@ -8,6 +8,7 @@ Status: **done in this repo**
 
 - Utils repo `codice` exists and is public. It was created as `architecture`, then renamed.
 - Record the three-node model, product vs utils split, image tag policy, DAPP/Den split, Regia as the private operator monolith with CGE inside it, OSS deferred
+- [ADR 0011](../adr/0011-cge-to-ai-biz-marketing.md) later reopened CGE placement and moved CGE into AI Biz Marketing. Living docs now record that move and the source-tree rule.
 
 ## Phase 1 — make DAPP a publish-only product
 
@@ -30,14 +31,15 @@ Success criterion: Den can redeploy current DAPP without the DAPP repo owning de
 ## Phase 3 — refactor Regia into the private operator monolith
 
 - Keep Regia as the private operator monolith and Hetzner deploy owner
-- Keep CGE inside Regia as an extension between Hermes and Buffer
+- Move CGE from Regia into AI Biz Marketing. Buffer stays a channel adapter behind CGE. See [ADR 0011](../adr/0011-cge-to-ai-biz-marketing.md). Until AI Biz exposes CGE over HTTP or MCP, Regia n8n may still execute CGE workflows as a temporary runtime.
+- Keep whatever stays in Regia private and proprietary. Move reusable workspace-product code to AI Biz. Satellite products keep their own reusable code.
 - Stop absorbing satellite products into Regia
 - Update n8n callers to current DAPP routes (`POST /run/ingest`, `POST /run/transform`, lake memory APIs)
 - Point hosted n8n at the DAPP URL that actually exists after the host split
 - GitHub repository slug is `Regia`, formerly `nexus`. Leave `jager_*` runtime names and hostname `nexus.databizaitech.com` until the production cutover
 - Remove stale DAPP/CDB deploy docs and the CDB dispatch to `Jager-Deployment`
 
-Success criterion: Regia owns the operator stack, CGE is an internal extension, satellite products stay separate, and n8n talks to the current DAPP API.
+Success criterion: Regia owns the private operator stack, CGE lives in AI Biz Marketing, satellite products stay separate, and n8n talks to the current DAPP API.
 
 ## Phase 4 — tighten La Passione
 
@@ -81,5 +83,6 @@ This work sits outside Phases 1 through 6. The repository [ai-biz](https://githu
 - Follow the product CI/CD contract from day one
 - Make the repository public after [OD-3](open-decisions.md) chooses the license
 - Regia deploys the personal instance on Hetzner from a pinned `:vX.Y.Z` image
+- Marketing owns CGE inside AI Biz. Buffer stays a channel adapter behind CGE. See [ADR 0011](../adr/0011-cge-to-ai-biz-marketing.md)
 
-Success criterion: AI Biz publishes staging and production images, and Regia can pin and deploy a release.
+Success criterion: AI Biz publishes staging and production images, CGE source lives in AI Biz Marketing, and Regia can pin and deploy a release.

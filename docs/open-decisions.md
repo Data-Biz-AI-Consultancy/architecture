@@ -17,7 +17,7 @@ These items were left TBD on 2026-12-23. Do not treat a guess in another repo as
 |---|---|---|
 | OD-2 | Operator monolith rename target | Closed: the node is named **Regia**. GitHub slug `Regia`. Runtime `jager_*` names and hostname `nexus.databizaitech.com` stay until a later production cutover. See [ADR 0007](../adr/0007-regia-operator-monolith-name.md). |
 | OD-7 | `codice` visibility | Closed: `codice` is public. It documents hosts, runners, and deploy ownership by design. See [ADR 0005](../adr/0005-codice-repo.md). |
-| OD-8 | CGE placement | Closed: CGE lives inside the Regia operator monolith as an extension between Hermes and Buffer. See [ADR 0006](../adr/0006-nexus-operator-monolith.md). |
+| OD-8 | CGE placement | Closed: CGE lives in AI Biz Marketing. Buffer stays a channel adapter behind CGE. See [ADR 0011](../adr/0011-cge-to-ai-biz-marketing.md). |
 | OD-9 | AI Biz GitHub slug | Closed: the product name is **AI Biz**. GitHub slug `ai-biz`. Repository [Data-Biz-AI-Consultancy/ai-biz](https://github.com/Data-Biz-AI-Consultancy/ai-biz). See [ADR 0009](../adr/0009-ai-biz-github-slug.md). |
 | OD-11 | InShort OSS license | Closed: InShort is MIT. Org-wide default remains [OD-3](open-decisions.md). GitHub visibility flip is a later operator step. See [ADR 0010](../adr/0010-inshort-publish-and-regia-host.md). |
 
