@@ -201,7 +201,7 @@ DAPP placement is controller-chosen / TBD. Open decision [OD-4](open-decisions.m
 Other current deploys sit outside the three-node target. They are hosts or workloads, not nodes:
 
 - `databiz` consultancy site
-- InShort, still running on CAX11 until cutover. The locked target is that Regia deploys the hosted instance onto the current Fedora x64 box from pinned `:vX.Y.Z` images, with Regia Caddy fronting `inshort.databizaitech.com`. CAX11 is retired after that cutover. See [ADR 0010](../adr/0010-inshort-publish-and-regia-host.md). Implementation is in progress.
+- InShort, still running on CAX11 until cutover. The locked target is that Regia deploys the hosted instance onto the current Fedora x64 box from pinned `:vX.Y.Z` images, with Regia Caddy fronting `app.inshort.databizaitech.com`. CAX11 is retired after that cutover. See [ADR 0010](../adr/0010-inshort-publish-and-regia-host.md). Implementation is in progress.
 - `cdb-hub` staging and production
 - stale `famiglia-demo`
 

@@ -17,7 +17,7 @@
 - Staging on merge to `main` publishes `:staging` and `:sha-*`. Manual semantic release publishes `:vX.Y.Z` and `:production`.
 - The product repo does not SSH, rsync, or `compose up` on a host.
 - Regia pins `:vX.Y.Z`. Floating `:production` is not a deploy pin.
-- The hosted instance moves from CAX11 ARM64 onto the current Regia Fedora x64 box. InShort Caddy cannot bind 80/443 there. Regia Caddy fronts `inshort.databizaitech.com`.
+- The hosted instance moves from CAX11 ARM64 onto the current Regia Fedora x64 box. InShort Caddy cannot bind 80/443 there. Regia Caddy fronts `app.inshort.databizaitech.com`.
 - CAX11 is retired after cutover.
 - Images build `linux/amd64` for the Fedora host plus `linux/arm64` for OSS ARM self-host.
 - The InShort OSS license is MIT. Org-wide [OD-3](../docs/open-decisions.md) stays TBD for other repos.
