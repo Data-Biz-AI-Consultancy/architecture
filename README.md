@@ -21,11 +21,11 @@ An RFC is a proposal. An ADR is a ruling. If a later change contradicts a locked
 
 ## Target model in one paragraph
 
-Three **private nodes** decide where things run, each on its **host** class: **La Passione** on the private Hermes host, **Regia** on Hetzner machine(s) (target: a bigger Hetzner machine), and **Den** on the owner's private machine(s). Regia is the private operator monolith: n8n lives there as an operator extension. CGE lives in AI Biz Marketing; Buffer stays a channel adapter behind CGE. See [ADR 0011](adr/0011-cge-to-ai-biz-marketing.md). **Product** repos build headless-first services and publish versioned images to GHCR. **Utils** repos hold shared knowledge and, later, shared agent skills. Product repos do not deploy themselves. Nodes deploy products onto those hosts; Regia and Den pull pinned production images. DAPP host placement stays controller-chosen until OD-4 is decided.
+Three **private nodes** decide where things run, each on its **host** class: **La Passione** on the private Hermes host, **Regia** on Hetzner machine(s) (target: a bigger Hetzner machine), and **Den** on the owner's private machine(s). Regia is the private operator monolith: n8n lives there as an operator extension, including the private CGE runtime. AI Biz Marketing owns the public CGE product surface; Buffer stays a channel adapter behind CGE. See [ADR 0011](adr/0011-cge-to-ai-biz-marketing.md). **Product** repos build headless-first services and publish versioned images to GHCR. **Utils** repos hold shared knowledge and, later, shared agent skills. Product repos do not deploy themselves. Nodes deploy products onto those hosts; Regia and Den pull pinned production images. DAPP host placement stays controller-chosen until OD-4 is decided.
 
 ## Source-tree rule
 
-Whatever stays in Regia is private and proprietary to Data Biz. Whatever others can reuse moves to AI Biz for public use. AI Biz stays private until [OD-3](docs/open-decisions.md) chooses a LICENSE; the visibility flip is a later operator step. Satellite products keep their own reusable code: CDB specs go to `cdb`, the data plane stays in DAPP, and the newsletter stays in InShort. AI Biz is the home for reusable workspace-product material, not a dump of every other product.
+Whatever stays in Regia is private and proprietary to Data Biz. Operator JSON, personas, brand prompts, CRM lead prompts, and almost all non-markdown stay in Regia. Reusable public product documentation lives in AI Biz as markdown. AI Biz stays private until [OD-3](docs/open-decisions.md) chooses a LICENSE; the visibility flip is a later operator step. Satellite products keep their own reusable code: CDB specs go to `cdb`, the data plane stays in DAPP, and the newsletter stays in InShort. AI Biz is the home for reusable workspace-product documentation, not a dump of operator runtime files.
 
 ## Repo alignment
 
@@ -55,11 +55,11 @@ flowchart TB
   end
 
   subgraph aiBizMkt ["AI Biz Marketing"]
-    cge["CGE"]
+    cge["CGE product docs"]
   end
 
   subgraph regiaExt ["Regia extensions"]
-    n8n["n8n / operator workflows"]
+    n8n["n8n / private CGE runtime"]
   end
 
   satellites -->|extend the private core| core

@@ -14,4 +14,4 @@ Locked decisions live here. Open questions live in [docs/open-decisions.md](../d
 | [0008](0008-ai-biz-workspace-product.md) | AI Biz is an AI-first workspace product | Accepted |
 | [0009](0009-ai-biz-github-slug.md) | The AI Biz GitHub slug is ai-biz | Accepted |
 | [0010](0010-inshort-publish-and-regia-host.md) | InShort is publish-only; Regia hosts the instance | Accepted |
-| [0011](0011-cge-to-ai-biz-marketing.md) | CGE moves into AI Biz Marketing | Accepted |
+| [0011](0011-cge-to-ai-biz-marketing.md) | CGE product surface is AI Biz Marketing; private runtime stays in Regia | Accepted |

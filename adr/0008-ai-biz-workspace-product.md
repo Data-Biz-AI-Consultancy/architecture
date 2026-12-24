@@ -9,7 +9,7 @@
 
 [RFC 0002](../rfc/0002-ai-biz-workspace.md) proposed a greenfield workspace product inspired by Macro. The product needs native MCP and HTTP/OpenAPI, provider-agnostic domain abstractions, and a personal deploy on Regia. Existing satellites already cover CRM, the data plane, and marketing middleware.
 
-This ADR originally consumed CGE as an external Regia extension. [ADR 0011](0011-cge-to-ai-biz-marketing.md) later moved CGE into AI Biz Marketing. The historical context stays.
+This ADR originally consumed CGE as an external Regia extension. [ADR 0011](0011-cge-to-ai-biz-marketing.md) later put the public CGE product surface in AI Biz Marketing and kept the private CGE runtime in Regia. The historical context stays.
 
 ## Decision
 
@@ -19,7 +19,7 @@ This ADR originally consumed CGE as an external Regia extension. [ADR 0011](0011
 - The build is greenfield. AI Biz owns domain abstractions: Mail, Calendar, CRM, and Marketing in v1, and later Tasks, Docs, Messages, Finance, and HR. Adapters sit behind those abstractions. The product surface, MCP, and HTTP/OpenAPI talk to the abstraction.
 - Every block exposes HTTP/OpenAPI and MCP. A UI is optional. Primary consumers are Hermes, coding agents, and Regia.
 - Product principles: AI-first, open-source native, and open standards first. Prefer IMAP, SMTP, CalDAV, iCalendar, OpenAPI, and MCP. Treat vendor APIs as adapters.
-- CRM talks to CDB over OpenAPI. Marketing owns CGE inside AI Biz. Buffer stays a channel adapter behind CGE. Data talks to DAPP over HTTP. AI Biz supplies the MCP facade over DAPP HTTP. See [ADR 0011](0011-cge-to-ai-biz-marketing.md).
+- CRM talks to CDB over OpenAPI. Marketing owns the public CGE product surface inside AI Biz. Buffer stays a channel adapter behind CGE. Private CGE runtime stays in Regia. Data talks to DAPP over HTTP. AI Biz supplies the MCP facade over DAPP HTTP. See [ADR 0011](0011-cge-to-ai-biz-marketing.md).
 - The personal instance runs on the same Hetzner machine as the Regia operator stack. Regia pulls a pinned `:vX.Y.Z` image. The product repository publishes images and leaves host deploy to Regia.
 - DAPP remains on Den. [OD-4](../docs/open-decisions.md) stays open.
 - A LICENSE is required before the new repository is public. The license follows [OD-3](../docs/open-decisions.md).
@@ -28,5 +28,5 @@ This ADR originally consumed CGE as an external Regia extension. [ADR 0011](0011
 ## Consequences
 
 - Living codice docs list `ai-biz` as the AI Biz Product repository.
-- CDB and DAPP stay in their current classes. CGE lives in AI Biz Marketing. Regia consumes AI Biz over HTTP or by pulling GHCR images.
+- CDB and DAPP stay in their current classes. The public CGE product surface lives in AI Biz Marketing. Private CGE runtime stays in Regia. Regia consumes AI Biz over HTTP or by pulling GHCR images.
 - Adapter inventory, NoCFO field mapping, and HR design stay later product work.

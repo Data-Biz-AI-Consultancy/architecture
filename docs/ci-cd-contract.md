@@ -88,7 +88,7 @@ Both controllers:
 - Stop deploying DAPP from a stale checkout path
 - Remove CDB leftovers from Caddy and docs
 - Consume satellite products over HTTP or GHCR; do not absorb those repos
-- Deploy the personal AI Biz instance from a pinned `:vX.Y.Z` image onto the Hetzner machine. Marketing owns CGE inside AI Biz. Buffer stays a channel adapter behind CGE. See [ADR 0011](../adr/0011-cge-to-ai-biz-marketing.md).
+- Deploy the personal AI Biz instance from a pinned `:vX.Y.Z` image onto the Hetzner machine. Marketing owns the public CGE product surface inside AI Biz. Private CGE runtime stays in Regia. Buffer stays a channel adapter behind CGE. See [ADR 0011](../adr/0011-cge-to-ai-biz-marketing.md).
 - Deploy the hosted InShort instance from pinned `:vX.Y.Z` images onto the current Fedora x64 box. InShort Caddy cannot bind 80/443 there. Regia Caddy fronts `inshort.databizaitech.com`. The CAX11 ARM64 box is retired after cutover. Until that cutover, production still runs on CAX11. Runtime `jager_*` names and hostname `nexus.databizaitech.com` stay until the later production cutover.
 
 ### Den

@@ -30,11 +30,11 @@ flowchart TB
   end
 
   subgraph aiBizMkt ["AI Biz Marketing"]
-    cge["CGE"]
+    cge["CGE product docs"]
   end
 
   subgraph regiaExt ["Regia extensions"]
-    n8n["n8n / operator workflows"]
+    n8n["n8n / private CGE runtime"]
   end
 
   satellites -->|extend the private core| core
@@ -155,9 +155,9 @@ Formerly `nexus`. GitHub keeps the old URLs as redirects.
 - Owns the private operator stack: Hermes-facing ops, n8n, and CI/CD onto Hetzner machine(s)
 - Pulls pinned production images from satellite product repos and calls their APIs
 - Does not absorb satellite products such as CDB, DAPP, InShort, or AI Biz
-- Does not own CGE. CGE lives in AI Biz Marketing. See [ADR 0011](../adr/0011-cge-to-ai-biz-marketing.md).
+- Owns the private CGE runtime: n8n workflow JSON, Giusy, and brand prompts. AI Biz Marketing owns the public CGE product surface. See [ADR 0011](../adr/0011-cge-to-ai-biz-marketing.md).
 
-CGE sits between Hermes and Buffer inside AI Biz Marketing. Buffer stays a channel adapter behind CGE:
+CGE sits between Hermes and Buffer. AI Biz Marketing owns the public product surface. Private runtime stays in Regia. Buffer stays a channel adapter behind CGE:
 
 ```mermaid
 flowchart LR
@@ -173,7 +173,7 @@ flowchart LR
   cge -->|publish or queue| buffer
 ```
 
-Target placement is a bigger Hetzner machine. That machine is not standing yet. Today Regia still runs on the current Hetzner 4GB Fedora box (runner `hetzner-fsn1`), and it still mixes n8n product code, leftover `jager_*` names, a stale DAPP deploy path, and CDB leftovers. CGE source may still execute in Regia n8n until AI Biz exposes CGE over HTTP or MCP. See [ADR 0006](../adr/0006-nexus-operator-monolith.md) and [ADR 0011](../adr/0011-cge-to-ai-biz-marketing.md).
+Target placement is a bigger Hetzner machine. That machine is not standing yet. Today Regia still runs on the current Hetzner 4GB Fedora box (runner `hetzner-fsn1`), and it still mixes n8n product code, leftover `jager_*` names, a stale DAPP deploy path, and CDB leftovers. Private CGE runtime stays in Regia n8n until AI Biz exposes CGE over HTTP or MCP. See [ADR 0006](../adr/0006-nexus-operator-monolith.md) and [ADR 0011](../adr/0011-cge-to-ai-biz-marketing.md).
 
 ### Den
 
@@ -221,11 +221,11 @@ DAPP is the first product to follow this split: public image publisher, no self-
 
 InShort stays a satellite product. The locked target is publish-only GHCR images: `ghcr.io/data-biz-ai-consultancy/inshort` (API) and `ghcr.io/data-biz-ai-consultancy/inshort-web` (UI). Staging on merge publishes `:staging` and `:sha-*`. Manual semantic release publishes `:vX.Y.Z` and `:production`. The product repo does not SSH, rsync, or compose-up. Regia pins `:vX.Y.Z` and deploys the hosted instance onto the current Fedora x64 box. Images build `linux/amd64` for Fedora plus `linux/arm64` for OSS ARM self-host. See [ADR 0010](../adr/0010-inshort-publish-and-regia-host.md). The contract is locked. Implementation is in progress. Production still runs on CAX11 until cutover.
 
-AI Biz is the AI-first workspace Product. See [ADR 0008](../adr/0008-ai-biz-workspace-product.md), [ADR 0009](../adr/0009-ai-biz-github-slug.md), and [ADR 0011](../adr/0011-cge-to-ai-biz-marketing.md). Repo: [ai-biz](https://github.com/Data-Biz-AI-Consultancy/ai-biz). It owns Mail, Calendar, CRM, and Marketing abstractions, with adapters behind them. CRM talks to CDB. Marketing owns CGE. Buffer stays a channel adapter behind CGE. Data talks to DAPP. The personal instance is deployed by Regia onto Hetzner from a pinned `:vX.Y.Z` image. The repository stays private until a LICENSE is added.
+AI Biz is the AI-first workspace Product. See [ADR 0008](../adr/0008-ai-biz-workspace-product.md), [ADR 0009](../adr/0009-ai-biz-github-slug.md), and [ADR 0011](../adr/0011-cge-to-ai-biz-marketing.md). Repo: [ai-biz](https://github.com/Data-Biz-AI-Consultancy/ai-biz). It owns Mail, Calendar, CRM, and Marketing abstractions, with adapters behind them. CRM talks to CDB. Marketing owns the public CGE product surface. Buffer stays a channel adapter behind CGE. Private CGE runtime stays in Regia. Data talks to DAPP. The personal instance is deployed by Regia onto Hetzner from a pinned `:vX.Y.Z` image. The repository stays private until a LICENSE is added.
 
 ## Source-tree rule
 
-Whatever stays in Regia is private and proprietary to Data Biz. Whatever others can reuse moves to AI Biz for public use. AI Biz stays private until [OD-3](open-decisions.md) chooses a LICENSE; the visibility flip is a later operator step. Satellite products keep their own reusable code: CDB specs go to `cdb`, the data plane stays in DAPP, and the newsletter stays in InShort. AI Biz is the home for reusable workspace-product material, not a dump of every other product.
+Whatever stays in Regia is private and proprietary to Data Biz. Operator JSON, personas, brand prompts, CRM lead prompts, and almost all non-markdown stay in Regia. Reusable public product documentation lives in AI Biz as markdown. AI Biz stays private until [OD-3](open-decisions.md) chooses a LICENSE; the visibility flip is a later operator step. Satellite products keep their own reusable code: CDB specs go to `cdb`, the data plane stays in DAPP, and the newsletter stays in InShort. AI Biz is the home for reusable workspace-product documentation, not a dump of operator runtime files.
 
 Primary consumers, in order:
 
