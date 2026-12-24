@@ -39,7 +39,7 @@
   <text x="56" y="656" fill="#8a949c" font-family="ui-sans-serif, system-ui, sans-serif" font-size="12">Private nodes decide deploy</text>
   <text x="56" y="674" fill="#8a949c" font-family="ui-sans-serif, system-ui, sans-serif" font-size="12">ownership. They stay private.</text>
   <text x="56" y="704" fill="#8a949c" font-family="ui-sans-serif, system-ui, sans-serif" font-size="12">La Passione runs Hermes.</text>
-  <text x="56" y="722" fill="#8a949c" font-family="ui-sans-serif, system-ui, sans-serif" font-size="12">Regia owns CGE and n8n.</text>
+  <text x="56" y="722" fill="#8a949c" font-family="ui-sans-serif, system-ui, sans-serif" font-size="12">Regia owns n8n and private CGE runtime.</text>
   <text x="56" y="740" fill="#8a949c" font-family="ui-sans-serif, system-ui, sans-serif" font-size="12">Den deploys product images.</text>
 
   <!-- Products -->

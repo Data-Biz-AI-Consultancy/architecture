@@ -30,7 +30,7 @@
   <text x="240" y="356" fill="#b7c0c8" font-family="ui-sans-serif, system-ui, sans-serif" font-size="13" text-anchor="middle">Hermes agents + agent CI/CD</text>
   <rect x="460" y="300" width="360" height="76" rx="8" fill="#24323c" stroke="#f0c36a"/>
   <text x="640" y="332" fill="#f4f1ea" font-family="ui-sans-serif, system-ui, sans-serif" font-size="18" text-anchor="middle">Regia</text>
-  <text x="640" y="356" fill="#b7c0c8" font-family="ui-sans-serif, system-ui, sans-serif" font-size="13" text-anchor="middle">operator monolith · Hetzner · CGE</text>
+  <text x="640" y="356" fill="#b7c0c8" font-family="ui-sans-serif, system-ui, sans-serif" font-size="13" text-anchor="middle">operator monolith · Hetzner · n8n</text>
   <rect x="860" y="300" width="360" height="76" rx="8" fill="#24323c" stroke="#f0c36a"/>
   <text x="1040" y="332" fill="#f4f1ea" font-family="ui-sans-serif, system-ui, sans-serif" font-size="18" text-anchor="middle">Den</text>
   <text x="1040" y="356" fill="#b7c0c8" font-family="ui-sans-serif, system-ui, sans-serif" font-size="13" text-anchor="middle">GitOps for private machine(s)</text>

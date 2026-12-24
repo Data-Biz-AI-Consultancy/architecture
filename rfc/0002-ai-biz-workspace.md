@@ -3,7 +3,7 @@
 - Status: Accepted
 - Date: 2026-12-23
 - Accepted: 2026-12-24
-- Related: [ADR 0001](../adr/0001-repo-classes.md), [ADR 0002](../adr/0002-dapp-den-split.md), [ADR 0003](../adr/0003-product-image-contract.md), [ADR 0004](../adr/0004-oss-and-rename-deferred.md), [ADR 0005](../adr/0005-codice-repo.md), [ADR 0006](../adr/0006-nexus-operator-monolith.md), [ADR 0008](../adr/0008-ai-biz-workspace-product.md), [ADR 0009](../adr/0009-ai-biz-github-slug.md), [OD-3](../docs/open-decisions.md), [OD-4](../docs/open-decisions.md), [OD-8](../docs/open-decisions.md), [OD-10](../docs/open-decisions.md)
+- Related: [ADR 0001](../adr/0001-repo-classes.md), [ADR 0002](../adr/0002-dapp-den-split.md), [ADR 0003](../adr/0003-product-image-contract.md), [ADR 0004](../adr/0004-oss-and-rename-deferred.md), [ADR 0005](../adr/0005-codice-repo.md), [ADR 0006](../adr/0006-nexus-operator-monolith.md), [ADR 0008](../adr/0008-ai-biz-workspace-product.md), [ADR 0009](../adr/0009-ai-biz-github-slug.md), [ADR 0011](../adr/0011-cge-to-ai-biz-marketing.md), [OD-3](../docs/open-decisions.md), [OD-4](../docs/open-decisions.md), [OD-8](../docs/open-decisions.md), [OD-10](../docs/open-decisions.md)
 
 ## Summary
 
@@ -21,7 +21,7 @@ Data Biz already has satellite products that cover parts of that map:
 
 - **CDB** is the CRM and CDP. License MIT. OpenAPI.
 - **DAPP** is the headless data plane. License MIT. HTTP only. MCP is retired. Ontology and taxonomy are planned.
-- **CGE** lives inside Regia, between Hermes and Buffer. See [ADR 0006](../adr/0006-nexus-operator-monolith.md) and closed [OD-8](../docs/open-decisions.md).
+- **CGE** lived inside Regia, between Hermes and Buffer, when this RFC was accepted. [ADR 0011](../adr/0011-cge-to-ai-biz-marketing.md) later put the public CGE product surface in AI Biz Marketing and kept the private CGE runtime in Regia. Buffer stays a channel adapter behind CGE. Closed [OD-8](../docs/open-decisions.md).
 
 The locked model is three private nodes: La Passione, Regia, and Den. Product repos publish GHCR images and leave host deploy to a controller. Regia consumes satellites over HTTP or by pulling GHCR images. New non-node repos are OSS-by-default. A LICENSE is required before any visibility change. The default OSS license is still [OD-3](../docs/open-decisions.md).
 
@@ -49,7 +49,7 @@ flowchart TB
 
   subgraph hetzner ["Hetzner machine"]
     subgraph regia ["Regia"]
-      cge["CGE"]
+      n8n["n8n"]
     end
     subgraph aibizHost ["AI Biz product"]
       ui["AI Biz UI: optional"]
@@ -59,6 +59,7 @@ flowchart TB
       calendar["Calendar"]
       crm["CRM"]
       marketing["Marketing"]
+      cge["CGE"]
       data["AI and data"]
     end
   end
@@ -103,13 +104,13 @@ flowchart TB
   calendar -->|CalDAV adapter| caldav
   caldav --> google
   crm -->|OpenAPI| cdb
-  marketing --> cge
+  marketing -->|owns| cge
   cge -->|channel adapters| buffer
   data -->|DAPP HTTP| dapp
   regia -->|"pins :vX.Y.Z"| aibizHost
 ```
 
-Regia deploys the pinned AI Biz release onto the Hetzner machine. Hermes consumes MCP. The product surface talks to Mail, Calendar, CRM, Marketing, and data abstractions. Adapters sit behind those abstractions. Mail uses IMAP/SMTP adapters, with Gmail and Proton Mail Bridge first. Calendar uses a CalDAV adapter, with Google Calendar first. CRM talks to CDB over OpenAPI. Marketing goes through CGE to channel adapters, with Buffer first. Data talks to DAPP over HTTP.
+Regia deploys the pinned AI Biz release onto the Hetzner machine. Hermes consumes MCP. The product surface talks to Mail, Calendar, CRM, Marketing, and data abstractions. Adapters sit behind those abstractions. Mail uses IMAP/SMTP adapters, with Gmail and Proton Mail Bridge first. Calendar uses a CalDAV adapter, with Google Calendar first. CRM talks to CDB over OpenAPI. Marketing owns CGE and goes through CGE to channel adapters, with Buffer first. Data talks to DAPP over HTTP.
 
 ## Component map
 
@@ -139,7 +140,7 @@ DAPP ontology and taxonomy are planned. Treat that ontology as a DAPP dependency
 
 ### v1 Marketing
 
-AI Biz Marketing talks to CGE as the middle layer. CGE may publish through Buffer today or other channels later. Channel adapters sit behind CGE. Buffer is the first channel adapter. AI Biz is the operator surface. CGE remains a Regia extension. See [ADR 0006](../adr/0006-nexus-operator-monolith.md) and closed [OD-8](../docs/open-decisions.md). Making CGE self-hostable later would reopen OD-8 and amend ADR 0006.
+AI Biz Marketing owns the public CGE product surface as the middle layer. CGE may publish through Buffer today or other channels later. Channel adapters sit behind CGE. Buffer is the first channel adapter. Private CGE runtime stays in Regia. See [ADR 0011](../adr/0011-cge-to-ai-biz-marketing.md) and closed [OD-8](../docs/open-decisions.md). Until AI Biz exposes CGE over HTTP or MCP, Regia n8n remains the CGE runtime.
 
 ### Later
 
@@ -176,7 +177,7 @@ The personal deploy lives on Regia. Other people can self-host the same publishe
 - Phase 1 through Phase 6 rollout implementation
 - Runtime `jager_*` cutover
 - Creating the GitHub repository in this RFC pass
-- Extracting CGE from Regia
+- Extracting CGE from Regia. This RFC left CGE in Regia. [ADR 0011](../adr/0011-cge-to-ai-biz-marketing.md) later put the public CGE product surface in AI Biz Marketing and kept the private CGE runtime in Regia.
 - HR design
 - NoCFO field mapping
 - Implementing the product
@@ -192,9 +193,9 @@ The personal deploy lives on Regia. Other people can self-host the same publishe
 
 - OSS license ([OD-3](../docs/open-decisions.md))
 - Proton Bridge placement for the Hetzner instance ([OD-10](../docs/open-decisions.md))
-- Whether CGE later becomes self-hostable
+- Later CGE channel adapters beyond Buffer
 - Adapter inventory for Mail, Calendar, CRM, Marketing, and later blocks
 
 ## Acceptance
 
-Accepted on 2026-12-24. See [ADR 0008](../adr/0008-ai-biz-workspace-product.md). The GitHub slug `ai-biz` is recorded in [ADR 0009](../adr/0009-ai-biz-github-slug.md).
+Accepted on 2026-12-24. See [ADR 0008](../adr/0008-ai-biz-workspace-product.md). The GitHub slug `ai-biz` is recorded in [ADR 0009](../adr/0009-ai-biz-github-slug.md). [ADR 0011](../adr/0011-cge-to-ai-biz-marketing.md) later put the public CGE product surface in AI Biz Marketing and kept the private CGE runtime in Regia.

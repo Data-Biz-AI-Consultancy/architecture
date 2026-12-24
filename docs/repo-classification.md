@@ -7,7 +7,7 @@ Review date: **2026-12-23**. Visibility is the current GitHub visibility, not th
 | Repo | Visibility | Role |
 |---|---|---|
 | [la-passione](https://github.com/Data-Biz-AI-Consultancy/la-passione) | private | Hermes agents and agent CI/CD |
-| [Regia](https://github.com/Data-Biz-AI-Consultancy/Regia) | private | Private operator monolith and Hetzner deploy. Formerly `nexus`. Owns CGE as an internal extension. |
+| [Regia](https://github.com/Data-Biz-AI-Consultancy/Regia) | private | Private operator monolith and Hetzner deploy. Formerly `nexus`. Owns n8n, operator deploy, and the private CGE runtime. See [ADR 0011](../adr/0011-cge-to-ai-biz-marketing.md). |
 | Den | not created | Private-machine GitOps controller |
 
 ## Utils
@@ -22,7 +22,7 @@ Review date: **2026-12-23**. Visibility is the current GitHub visibility, not th
 | Repo | Visibility | Notes |
 |---|---|---|
 | [DAPP](https://github.com/Data-Biz-AI-Consultancy/DAPP) | private | First product to become publish-only, then public |
-| [ai-biz](https://github.com/Data-Biz-AI-Consultancy/ai-biz) | private | AI-first workspace Product. Private until a LICENSE is added. See [ADR 0008](../adr/0008-ai-biz-workspace-product.md) and [ADR 0009](../adr/0009-ai-biz-github-slug.md) |
+| [ai-biz](https://github.com/Data-Biz-AI-Consultancy/ai-biz) | private | AI-first workspace Product. Marketing owns the public CGE product surface. Buffer stays a channel adapter behind CGE. Private CGE runtime stays in Regia. Private until a LICENSE is added. See [ADR 0008](../adr/0008-ai-biz-workspace-product.md), [ADR 0009](../adr/0009-ai-biz-github-slug.md), and [ADR 0011](../adr/0011-cge-to-ai-biz-marketing.md) |
 | [cdb](https://github.com/Data-Biz-AI-Consultancy/cdb) | public | MIT. Closest current product to the GHCR contract |
 | [InShort](https://github.com/Data-Biz-AI-Consultancy/InShort) | private | Agent-first newsletter API. Satellite product; Regia does not absorb the repo. MIT license locked. Publish-only GHCR target (`inshort` API, `inshort-web` UI). Hosted instance moves from CAX11 to the Regia Fedora box after cutover; implementation is in progress. GitHub visibility flip is a later operator step. See [ADR 0010](../adr/0010-inshort-publish-and-regia-host.md) |
 | [LM-Artifacts](https://github.com/Data-Biz-AI-Consultancy/LM-Artifacts) | public | MIT. API/MCP-first artifact drive. No CI yet |
@@ -51,3 +51,4 @@ Review date: **2026-12-23**. Visibility is the current GitHub visibility, not th
 2. If a repo builds a runnable service or library for agents/APIs, it is a product.
 3. If a repo stores shared decisions or shared skills, it is Utils.
 4. Sites, generated docs, demos, stubs, and archived leftovers stay in their own buckets until archived or deleted.
+5. Whatever stays in Regia is private and proprietary to Data Biz. Operator JSON, personas, brand prompts, CRM lead prompts, and almost all non-markdown stay in Regia. Reusable public product documentation lives in AI Biz as markdown. AI Biz stays private until [OD-3](open-decisions.md) chooses a LICENSE; the visibility flip is a later operator step. Satellite products keep their own reusable code: CDB specs go to `cdb`, the data plane stays in DAPP, and the newsletter stays in InShort. AI Biz is the home for reusable workspace-product documentation, not a dump of operator runtime files.

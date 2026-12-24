@@ -20,12 +20,16 @@ flowchart TB
     den["Den: planned"]
   end
 
+  subgraph aiBizMkt ["AI Biz Marketing"]
+    cge["CGE product docs"]
+  end
+
   subgraph regiaExt ["Regia extensions"]
-    cge["CGE"]
-    n8n["n8n / operator workflows"]
+    n8n["n8n / private CGE runtime"]
   end
 
   satellites -->|extend the private core| core
+  aiBiz --> aiBizMkt
   regia --> regiaExt
 
   subgraph support ["Utils and other repos"]
