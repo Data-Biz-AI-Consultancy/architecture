@@ -57,7 +57,7 @@ The InShort contract is locked. See [ADR 0010](../adr/0010-inshort-publish-and-r
 - Add the shared CI/release contract to InShort and LM-Artifacts first
 - InShort publishes `ghcr.io/data-biz-ai-consultancy/inshort` (API) and `ghcr.io/data-biz-ai-consultancy/inshort-web` (UI). Staging on merge to `main` publishes `:staging` and `:sha-*`. Manual semantic release publishes `:vX.Y.Z` and `:production`
 - The InShort product repo stops SSH, rsync, and compose-up
-- Regia pins `:vX.Y.Z` and deploys the hosted instance onto the current Fedora x64 box. InShort Caddy cannot bind 80/443 there. Regia Caddy fronts `inshort.databizaitech.com`
+- Regia pins `:vX.Y.Z` and deploys the hosted instance onto the current Fedora x64 box. InShort Caddy cannot bind 80/443 there. Regia Caddy fronts the hosted instance
 - Images build `linux/amd64` for Fedora plus `linux/arm64` for OSS ARM self-host
 - InShort OSS license is MIT. The GitHub visibility flip is a later operator step
 - CAX11 is retired after cutover
